@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TAMUSANA · Plateforme d'Intelligence Génomique Agricole</title>
+<style>
+:root{
+  --sable:#EFE7D6;
+  --sable-2:#E3D7BC;
+  --papier:#FBF7EE;
+  --encre:#13211A;
+  --encre-2:#4A574E;
+  --encre-3:#7C877F;
+  --or:#D9950C;
+  --or-clair:#F2C15A;
+  --or-pale:#FAECCB;
+  --vert:#2E6B45;
+  --vert-fonce:#173A28;
+  --sat:#12657F;
+  --sat-pale:#DCEDF3;
+  --laterite:#A8412A;
+  --trait:#D6C9AC;
+  --trait-fort:#B9A87F;
+  --ombre:0 1px 0 rgba(19,33,26,.05), 0 8px 24px -12px rgba(19,33,26,.25);
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --corps:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --rail:232px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--sable);
+  color:var(--encre);
+  font-family:var(--corps);
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--sat);outline-offset:2px;border-radius:3px}
+
+/* ---------- typographie ---------- */
+.eyebrow{
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--encre-3);
+}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.01em;margin:0}
+h1{font-size:30px;line-height:1.12}
+h2{font-size:21px;line-height:1.2}
+h3{font-size:16px;line-height:1.25}
+.mono{font-family:var(--mono)}
+.chiffre{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+/* ---------- chrome ---------- */
+.entete{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;gap:14px;
+  height:56px;padding:0 18px;
+  background:var(--vert-fonce);
+  border-bottom:1px solid #0d2418;
+  color:#F0EADA;
+}
+.marque{display:flex;align-items:center;gap:9px;min-width:0}
+.marque img{height:30px;width:auto;display:block}
+.marque .mot{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.14em;color:var(--or-clair);line-height:1}
+.marque .sous{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:#9DB0A2;text-transform:uppercase;margin-top:3px}
+.mangue{width:22px;height:26px;flex:0 0 auto}
+.entete .espace{flex:1}
+
+.pastille-sync{
+  display:flex;align-items:center;gap:7px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+  padding:5px 10px;border-radius:20px;
+  border:1px solid rgba(240,234,218,.22);
+  color:#CFE0D4;white-space:nowrap;
+}
+.pastille-sync .point{width:7px;height:7px;border-radius:50%;background:#5FBF7E;box-shadow:0 0 0 3px rgba(95,191,126,.18)}
+.pastille-sync.hors .point{background:var(--or-clair);box-shadow:0 0 0 3px rgba(242,193,90,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+.langues{display:flex;border:1px solid rgba(240,234,218,.22);border-radius:20px;overflow:hidden}
+.langues button{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  padding:5px 9px;color:#A9BCAF;
+}
+.langues button.on{background:var(--or);color:#1B2A20;font-weight:700}
+
+/* ---------- structure ---------- */
+.corps{display:flex;min-height:calc(100vh - 56px)}
+.rail{
+  width:var(--rail);flex:0 0 var(--rail);
+  background:var(--papier);
+  border-right:1px solid var(--trait);
+  padding:20px 0 40px;
+}
+.rail .titre-groupe{padding:0 18px 8px;margin-top:16px}
+.rail .titre-groupe:first-child{margin-top:0}
+.nav-item{
+  display:flex;align-items:baseline;gap:11px;width:100%;
+  padding:9px 18px;text-align:left;color:var(--encre-2);
+  border-left:3px solid transparent;
+}
+.nav-item .num{font-family:var(--mono);font-size:10px;color:var(--trait-fort);letter-spacing:.06em}
+.nav-item .lib{font-size:13.5px;line-height:1.3}
+.nav-item:hover{background:var(--or-pale)}
+.nav-item.on{background:var(--or-pale);border-left-color:var(--or);color:var(--encre);font-weight:600}
+.nav-item.on .num{color:var(--or)}
+.rail .note{padding:14px 18px 0;margin-top:14px;border-top:1px solid var(--trait);font-size:11px;line-height:1.45;color:var(--encre-3)}
+
+.scene{flex:1;min-width:0;padding:26px 30px 60px;max-width:1180px}
+.ecran{display:none;animation:entree .34s ease both}
+.ecran.on{display:block}
+@keyframes entree{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.fil{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.fil .etape{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--encre-3)}
+.fil .barre{height:1px;background:var(--trait);flex:1}
+
+.tete-ecran{margin-bottom:20px;max-width:64ch}
+.tete-ecran p{margin:7px 0 0;color:var(--encre-2);font-size:14px}
+
+/* ---------- couches (signature chromatique) ---------- */
+.jeton-couche{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;
+  padding:3px 8px;border-radius:3px;
+}
+.jeton-couche::before{content:"";width:6px;height:6px;border-radius:1px}
+.jeton-couche.sat{background:var(--sat-pale);color:var(--sat)}
+.jeton-couche.sat::before{background:var(--sat)}
+.jeton-couche.gen{background:var(--or-pale);color:#8A5E05}
+.jeton-couche.gen::before{background:var(--or)}
+
+/* ---------- cartes ---------- */
+.carte{
+  background:var(--papier);
+  border:1px solid var(--trait);
+  border-radius:6px;
+  box-shadow:var(--ombre);
+}
+.grille-parcelle{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:start}
+
+.cadre-carte{position:relative;padding:0;overflow:hidden}
+.cadre-carte svg{display:block;width:100%;height:auto;background:linear-gradient(180deg,#F4EEDF,#E9DFC7)}
+.legende-carte{
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+  padding:10px 14px;border-top:1px solid var(--trait);background:var(--papier);
+  font-size:11px;color:var(--encre-2);
+}
+.legende-carte i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.attribution{
+  position:absolute;right:10px;bottom:52px;
+  display:flex;align-items:center;gap:7px;
+  background:rgba(251,247,238,.94);border:1px solid var(--sat);
+  border-radius:4px;padding:5px 9px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--sat);
+}
+.attribution svg{width:13px;height:13px}
+
+.pin{cursor:pointer}
+.pin circle.halo{fill:var(--sat);opacity:0;transition:opacity .2s}
+.pin:hover circle.halo{opacity:.16}
+.pin.on circle.halo{opacity:.24}
+.pin text{font-family:var(--mono);font-size:9px;fill:var(--encre)}
+
+/* panneau parcelle */
+.panneau{padding:18px}
+.panneau .vide{color:var(--encre-3);font-size:13.5px;line-height:1.5}
+.panneau .vide strong{display:block;font-family:var(--display);font-size:17px;color:var(--encre);margin-bottom:6px;font-weight:600}
+.ligne-donnee{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dotted var(--trait)}
+.ligne-donnee:last-child{border-bottom:none}
+.ligne-donnee dt{font-size:12.5px;color:var(--encre-2)}
+.ligne-donnee dd{margin:0;font-family:var(--mono);font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums}
+dl{margin:0}
+
+.jauge{height:5px;border-radius:3px;background:var(--sable-2);overflow:hidden;margin-top:5px}
+.jauge span{display:block;height:100%;background:var(--sat)}
+.jauge.chaud span{background:linear-gradient(90deg,var(--or),var(--laterite))}
+
+.cta{
+  display:block;width:100%;margin-top:16px;padding:12px;
+  background:var(--vert);color:#F6F1E4;border-radius:5px;
+  font-weight:600;font-size:14px;letter-spacing:.01em;
+  transition:background .15s,transform .1s;
+}
+.cta:hover{background:var(--vert-fonce)}
+.cta:active{transform:translateY(1px)}
+.cta[disabled]{background:var(--sable-2);color:var(--encre-3);cursor:not-allowed}
+
+/* ---------- écran 2 : appariement ---------- */
+.bandeau-parcelle{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;
+  padding:12px 16px;margin-bottom:18px;
+  background:var(--sat-pale);border:1px solid #BBD8E3;border-radius:6px;
+}
+.bandeau-parcelle .nom{font-family:var(--display);font-size:17px;font-weight:600}
+.bandeau-parcelle .fait{font-family:var(--mono);font-size:11.5px;color:var(--sat)}
+.bandeau-parcelle .fait b{color:var(--encre);font-weight:600}
+
+.liste-variete{display:flex;flex-direction:column;gap:14px}
+.fiche{
+  display:grid;grid-template-columns:132px 1fr 190px;gap:20px;
+  padding:18px;align-items:start;
+  transition:border-color .15s,transform .15s;
+}
+.fiche:hover{border-color:var(--trait-fort)}
+.fiche.rang1{border-color:var(--or);box-shadow:0 0 0 1px var(--or),var(--ombre)}
+.rang{
+  position:absolute;top:-9px;left:-9px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--or);color:#1B2A20;padding:3px 8px;border-radius:3px;font-weight:700;
+}
+.fiche{position:relative}
+
+.anneau{position:relative;width:132px;height:132px}
+.anneau svg{transform:rotate(-90deg);display:block}
+.anneau .centre{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.anneau .valeur{font-family:var(--mono);font-size:29px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.anneau .unite{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--encre-3);text-transform:uppercase;margin-top:3px}
+.anneau .conf{font-family:var(--mono);font-size:8.5px;color:var(--encre-3);margin-top:5px}
+
+.identite .nom-var{font-family:var(--display);font-size:19px;font-weight:600;line-height:1.15}
+.identite .espece{font-style:italic;color:var(--encre-2);font-size:12.5px;margin:2px 0 10px}
+.traits{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.trait-chip{
+  font-size:11.5px;padding:4px 9px;border-radius:20px;
+  background:var(--or-pale);color:#7A5304;border:1px solid #EBD5A0;
+}
+.trait-chip .marq{font-family:var(--mono);font-size:10px;opacity:.75;margin-left:5px}
+.justif{margin:11px 0 0;font-size:13px;line-height:1.5;color:var(--encre-2)}
+.origine{margin-top:11px;padding-top:10px;border-top:1px dotted var(--trait);font-size:11.5px;color:var(--encre-3)}
+.origine b{color:var(--encre-2);font-weight:600}
+
+.colonne-droite{border-left:1px solid var(--trait);padding-left:18px}
+.gain{margin-bottom:14px}
+.gain .val{font-family:var(--mono);font-size:24px;font-weight:600;color:var(--vert);letter-spacing:-.02em}
+.gain .val.perte{color:var(--laterite)}
+.gain .det{font-size:11px;color:var(--encre-3);margin-top:2px}
+.decomposition{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.critere{font-size:11px}
+.critere .haut{display:flex;justify-content:space-between;color:var(--encre-2)}
+.critere .haut .pds{font-family:var(--mono);font-size:9.5px;color:var(--trait-fort)}
+.critere .barre{height:4px;background:var(--sable-2);border-radius:2px;margin-top:3px;overflow:hidden}
+.critere .barre span{display:block;height:100%}
+.lien-passeport{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12.5px;font-weight:600;color:var(--vert);
+  border-bottom:1px solid rgba(46,107,69,.35);padding-bottom:1px;
+}
+.lien-passeport:hover{border-bottom-color:var(--vert)}
+
+.note-methode{
+  margin-top:18px;padding:13px 16px;border-radius:6px;
+  background:var(--papier);border:1px dashed var(--trait-fort);
+  font-size:12px;line-height:1.55;color:var(--encre-2);
+}
+.note-methode b{color:var(--encre)}
+.formule{font-family:var(--mono);font-size:11.5px;color:var(--encre);background:var(--sable);padding:2px 6px;border-radius:3px;display:inline-block;margin-top:6px}
+
+/* ---------- écran 3 : passeport ---------- */
+.passeport{overflow:hidden}
+.pp-tete{
+  display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;
+  padding:22px 24px;background:linear-gradient(135deg,var(--vert-fonce),#245038);color:#F2EDE0;
+}
+.pp-tete h1{color:#fff}
+.pp-tete .lat{font-style:italic;opacity:.8;font-size:13.5px;margin-top:4px}
+.pp-tete .code{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--or-clair)}
+.pp-corps{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.pp-bloc{padding:20px 24px;border-right:1px solid var(--trait);border-bottom:1px solid var(--trait)}
+.pp-bloc:nth-child(even){border-right:none}
+.pp-bloc h3{margin-bottom:12px;display:flex;align-items:center;gap:9px}
+.pp-large{grid-column:1/-1;border-right:none}
+.tableau-perf{width:100%;border-collapse:collapse;font-size:12.5px}
+.tableau-perf th{text-align:left;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--encre-3);padding:0 10px 7px 0;font-weight:400}
+.tableau-perf td{padding:7px 10px 7px 0;border-top:1px solid var(--trait)}
+.tableau-perf td.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sequence{
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--vert);
+  background:#F1F5EE;border:1px solid #D8E3D3;border-radius:4px;padding:9px 11px;
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:10px;
+}
+.pacte{
+  display:flex;gap:13px;align-items:flex-start;
+  padding:16px 24px;background:var(--or-pale);border-top:2px solid var(--or);
+}
+.pacte svg{flex:0 0 auto;margin-top:1px}
+.pacte p{margin:0;font-size:13px;line-height:1.55;color:#5E4204}
+.pacte b{color:#3D2B02}
+
+/* ---------- écrans secondaires ---------- */
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filtres select{
+  font:inherit;font-size:13px;padding:7px 11px;border:1px solid var(--trait-fort);
+  border-radius:4px;background:var(--papier);color:var(--encre);
+}
+.registre{width:100%;border-collapse:collapse;background:var(--papier);border:1px solid var(--trait);border-radius:6px;overflow:hidden;font-size:13px}
+.registre th{
+  text-align:left;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--encre-2);background:var(--sable-2);padding:10px 12px;font-weight:400;
+}
+.registre td{padding:10px 12px;border-top:1px solid var(--trait)}
+.registre tr{cursor:pointer}
+.registre tbody tr:hover{background:var(--or-pale)}
+.registre .code{font-family:var(--mono);font-size:11.5px;color:var(--encre-3)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}
+.stat{padding:16px 18px}
+.stat .v{font-family:var(--mono);font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.stat .l{font-size:12px;color:var(--encre-2);margin-top:5px}
+.stat.or .v{color:var(--or)}
+.stat.vert .v{color:var(--vert)}
+.stat.sat .v{color:var(--sat)}
+
+.form-depot{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:22px}
+.champ{display:flex;flex-direction:column;gap:5px}
+.champ label{font-size:12px;color:var(--encre-2);font-weight:600}
+.champ input,.champ select,.champ textarea{
+  font:inherit;font-size:13.5px;padding:9px 11px;border:1px solid var(--trait-fort);
+  border-radius:4px;background:var(--sable);color:var(--encre);
+}
+.champ.large{grid-column:1/-1}
+.zone-photo{
+  grid-column:1/-1;border:1.5px dashed var(--trait-fort);border-radius:6px;padding:24px;text-align:center;
+  color:var(--encre-3);font-size:13px;background:rgba(227,215,188,.28);
+}
+.acces{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.acces .niveau{padding:18px}
+.acces .niveau h3{margin-bottom:8px}
+.acces .niveau ul{margin:10px 0 0;padding-left:17px;font-size:12.5px;color:var(--encre-2);line-height:1.6}
+.acces .badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:var(--vert);color:#F2EDE0}
+.acces .badge.restreint{background:var(--laterite)}
+.acces .badge.public{background:var(--sat)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .fiche{grid-template-columns:104px 1fr;gap:16px}
+  .anneau{width:104px;height:104px}
+  .anneau svg{width:104px;height:104px}
+  .colonne-droite{grid-column:1/-1;border-left:none;border-top:1px solid var(--trait);padding-left:0;padding-top:14px}
+  .grille-parcelle{grid-template-columns:1fr}
+  .pp-corps{grid-template-columns:1fr}
+  .pp-bloc{border-right:none}
+}
+@media (max-width:760px){
+  .corps{flex-direction:column}
+  .rail{width:100%;flex:none;display:flex;overflow-x:auto;border-right:none;border-bottom:1px solid var(--trait);padding:0;-webkit-overflow-scrolling:touch}
+  .rail .titre-groupe,.rail .note{display:none}
+  .nav-item{width:auto;white-space:nowrap;border-left:none;border-bottom:3px solid transparent;padding:13px 15px}
+  .nav-item.on{border-left:none;border-bottom-color:var(--or)}
+  .nav-item .num{display:none}
+  .scene{padding:20px 16px 50px}
+  h1{font-size:24px}
+  .entete{padding:0 12px;gap:9px}
+  .marque .sous{display:none}
+  .pastille-sync span.txt{display:none}
+  .form-depot{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="marque">
+    <img src="logo-tamusana.png" alt="" onerror="this.remove()">
+    <svg class="mangue" viewBox="0 0 22 26" aria-hidden="true">
+      <path d="M11 25c-5.2 0-9-3.7-9-9.2C2 10 6 5.6 11 5.6s9 4.4 9 10.2C20 21.3 16.2 25 11 25z" fill="#F2C15A"/>
+      <path d="M11 5.6c0-2.6 1.9-4.6 4.6-4.9-.3 2.8-2 4.6-4.6 4.9z" fill="#7FA86A"/>
+      <path d="M11 5.6C11 3 9.1 1 6.4.7 6.7 3.5 8.4 5.3 11 5.6z" fill="#5E8A4C"/>
+    </svg>
+    <div>
+      <div class="mot">TAMUSANA</div>
+      <div class="sous" data-i18n="tagline">Intelligence génomique agricole</div>
+    </div>
+  </div>
+  <div class="espace"></div>
+  <button class="pastille-sync" id="sync" title="Basculer en ligne / hors ligne">
+    <i class="point"></i><span class="txt" id="sync-txt">En ligne · synchronisé</span>
+  </button>
+  <div class="langues" role="group" aria-label="Langue">
+    <button data-lang="fr" class="on">FR</button>
+    <button data-lang="en">EN</button>
+    <button data-lang="wo">WO</button>
+  </div>
+</header>
+
+<div class="corps">
+  <nav class="rail" id="rail">
+    <div class="titre-groupe eyebrow" data-i18n="grp_parcours">Parcours de recommandation</div>
+    <button class="nav-item on" data-ecran="1"><span class="num">01</span><span class="lib" data-i18n="nav1">Sélection de la parcelle</span></button>
+    <button class="nav-item" data-ecran="2"><span class="num">02</span><span class="lib" data-i18n="nav2">Appariement variétal</span></button>
+    <button class="nav-item" data-ecran="3"><span class="num">03</span><span class="lib" data-i18n="nav3">Passeport de la variété</span></button>
+    <div class="titre-groupe eyebrow" data-i18n="grp_banque">Banque de semences numérique</div>
+    <button class="nav-item" data-ecran="4"><span class="num">·</span><span class="lib" data-i18n="nav4">Registre des accessions</span></button>
+    <button class="nav-item" data-ecran="5"><span class="num">·</span><span class="lib" data-i18n="nav5">Carte de couverture</span></button>
+    <button class="nav-item" data-ecran="6"><span class="num">·</span><span class="lib" data-i18n="nav6">Dépôt d'une accession</span></button>
+    <button class="nav-item" data-ecran="7"><span class="num">·</span><span class="lib" data-i18n="nav7">Accès ouvert</span></button>
+    <p class="note" data-i18n="note_rail">Base hébergée à l'Université de Touba. Couche satellitaire fournie par Tolbi.</p>
+  </nav>
+
+  <main class="scene">
+
+    <!-- ÉCRAN 1 -->
+    <section class="ecran on" id="ecran-1">
+      <div class="fil"><span class="etape" data-i18n="etape1">Étape 01 sur 03</span><span class="barre"></span></div>
+      <div class="tete-ecran">
+        <h1 data-i18n="t1">Quelle est votre parcelle ?</h1>
+        <p data-i18n="s1">Désignez un champ du Grand Baol. Le système lit ses conditions à partir de la couche satellitaire avant d'interroger la banque de semences.</p>
+      </div>
+      <div class="grille-parcelle">
+        <div class="carte cadre-carte" id="carte-selection"></div>
+        <div class="carte panneau" id="panneau-parcelle"></div>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 2 -->
+    <section class="ecran" id="ecran-2">
+      <div class="fil"><span class="etape" data-i18n="etape2">Étape 02 sur 03</span><span class="barre"></span></div>
+      <div class="tete-ecran">
+        <h1 data-i18n="t2">Variétés génétiquement adaptées à ce champ</h1>
+        <p data-i18n="s2">Chaque score croise les conditions mesurées de la parcelle avec les marqueurs génomiques de l'accession. Le détail du calcul est affiché sous chaque score.</p>
+      </div>
+      <div id="bandeau-parcelle"></div>
+      <div class="liste-variete" id="liste-variete"></div>
+      <div class="note-methode" id="note-methode"></div>
+    </section>
+
+    <!-- ÉCRAN 3 -->
+    <section class="ecran" id="ecran-3">
+      <div class="fil"><span class="etape" data-i18n="etape3">Étape 03 sur 03</span><span class="barre"></span></div>
+      <div class="carte passeport" id="passeport"></div>
+    </section>
+
+    <!-- ÉCRAN 4 -->
+    <section class="ecran" id="ecran-4">
+      <div class="tete-ecran">
+        <h1 data-i18n="t4">Registre des accessions</h1>
+        <p data-i18n="s4">Chaque semence déposée par une coopérative, caractérisée puis rendue consultable. Cliquez une ligne pour ouvrir son passeport.</p>
+      </div>
+      <div class="filtres">
+        <select id="f-espece"><option value="">Toutes les espèces</option></select>
+        <select id="f-commune"><option value="">Toutes les communes</option></select>
+        <select id="f-trait"><option value="">Tous les traits</option></select>
+      </div>
+      <table class="registre"><thead><tr>
+        <th>Code</th><th data-i18n="th_nom">Nom local</th><th data-i18n="th_espece">Espèce</th><th data-i18n="th_commune">Commune</th><th data-i18n="th_cycle">Cycle</th><th data-i18n="th_traits">Traits caractérisés</th>
+      </tr></thead><tbody id="corps-registre"></tbody></table>
+    </section>
+
+    <!-- ÉCRAN 5 -->
+    <section class="ecran" id="ecran-5">
+      <div class="tete-ecran">
+        <h1 data-i18n="t5">Réseau de collecte du Grand Baol</h1>
+        <p data-i18n="s5">Le réseau de déploiement est déjà constitué : les coopératives partenaires alimentent la base et en sont les premières utilisatrices.</p>
+      </div>
+      <div class="stats">
+        <div class="carte stat or"><div class="v">40</div><div class="l" data-i18n="st_coop">Coopératives partenaires</div></div>
+        <div class="carte stat vert"><div class="v">4 000</div><div class="l" data-i18n="st_agri">Agriculteurs du réseau</div></div>
+        <div class="carte stat sat"><div class="v">33</div><div class="l" data-i18n="st_com">Communes couvertes</div></div>
+        <div class="carte stat"><div class="v">10</div><div class="l" data-i18n="st_acc">Accessions caractérisées</div></div>
+      </div>
+      <div class="carte cadre-carte" id="carte-couverture"></div>
+    </section>
+
+    <!-- ÉCRAN 6 -->
+    <section class="ecran" id="ecran-6">
+      <div class="tete-ecran">
+        <h1 data-i18n="t6">Déposer une semence dans la banque</h1>
+        <p data-i18n="s6">Le formulaire rempli au champ par l'animateur de coopérative. La semence reste la propriété du déposant : le dépôt ouvre un droit de suivi, pas un transfert.</p>
+      </div>
+      <div class="carte form-depot">
+        <div class="champ"><label>Nom local de la semence</label><input value="Gerte Guedj Ndindy"></div>
+        <div class="champ"><label>Espèce</label><select><option>Arachide — Arachis hypogaea</option><option>Mil souna — Pennisetum glaucum</option><option>Niébé — Vigna unguiculata</option></select></div>
+        <div class="champ"><label>Village d'origine</label><input value="Keur Samba Kane"></div>
+        <div class="champ"><label>Commune</label><input value="Ndindy"></div>
+        <div class="champ"><label>Déposant</label><input value="Mbaye Sarr"></div>
+        <div class="champ"><label>Coopérative</label><input value="Jappoo Ndindy"></div>
+        <div class="champ large"><label>Observations du déposant (conduite, sol, comportement en année sèche)</label><textarea rows="3">Semée en début juillet sur sol dior. Tient en année courte, gousses bien remplies même sans pluie de fin de cycle.</textarea></div>
+        <div class="zone-photo">Photo de la semence et de la parcelle — prise depuis le téléphone, enregistrée hors ligne puis synchronisée</div>
+        <div class="champ large"><button class="cta" data-i18n="btn_depot">Enregistrer le dépôt et générer le pacte de réciprocité</button></div>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 7 -->
+    <section class="ecran" id="ecran-7">
+      <div class="tete-ecran">
+        <h1 data-i18n="t7">Une base en accès ouvert, sous conditions</h1>
+        <p data-i18n="s7">Le patrimoine semencier est un bien commun. La base est ouverte à la consultation, encadrée à l'usage, et fermée à l'appropriation.</p>
+      </div>
+      <div class="acces">
+        <div class="carte niveau">
+          <span class="badge public">Ouvert à tous</span>
+          <h3 style="margin-top:10px">Consultation publique</h3>
+          <p style="font-size:13px;color:var(--encre-2);margin:6px 0 0">Agriculteurs, coopératives, enseignants, journalistes.</p>
+          <ul><li>Registre des accessions et passeports</li><li>Traits agronomiques observés</li><li>Cartographie du réseau</li><li>Sans compte, sans frais</li></ul>
+        </div>
+        <div class="carte niveau">
+          <span class="badge">Sur convention</span>
+          <h3 style="margin-top:10px">Recherche et sélection</h3>
+          <p style="font-size:13px;color:var(--encre-2);margin:6px 0 0">ISRA, universités, programmes de sélection variétale.</p>
+          <ul><li>Données génomiques brutes</li><li>Jeux de performance au champ</li><li>Export et interfaçage machine</li><li>Convention signée avec l'Université de Touba</li></ul>
+        </div>
+        <div class="carte niveau">
+          <span class="badge restreint">Réservé au déposant</span>
+          <h3 style="margin-top:10px">Propriété et réciprocité</h3>
+          <p style="font-size:13px;color:var(--encre-2);margin:6px 0 0">Le déposant et sa communauté d'origine.</p>
+          <ul><li>Aucun dépôt de brevet sur une accession de la base</li><li>Traçabilité de tout usage tiers</li><li>Retour de valeur à la coopérative d'origine</li><li>Droit de retrait de l'accession</li></ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* =========================================================================
+   TAMUSANA — maquette de démonstration POESAM 2026
+   Données de démonstration : plausibles, cohérentes, à valider par la
+   direction scientifique avant toute présentation publique.
+   Aucune dépendance réseau : le fichier fonctionne hors ligne.
+   ========================================================================= */
+
+const PARCELLES = [
+  { id:"P-014", nom:"Champ de Keur Samba Kane", commune:"Ndindy", dept:"Diourbel",
+    x:330, y:150, sol:"dior", texture:"92 % sable, 5 % argile", zae:"Bassin arachidier Nord",
+    pluvio:412, saison:94, stress:0.68, ph:5.8, mo:0.4, surface:1.8,
+    historique:"Arachide (2025) · Arachide (2024) · Jachère (2023)",
+    pressions:["Déficit hydrique terminal","Rouille de l'arachide"],
+    base:{ "Arachide":780, "Mil souna":620, "Niébé":410 } },
+  { id:"P-027", nom:"Champ de Ngoye-Escale", commune:"Ngoye", dept:"Bambey",
+    x:155, y:225, sol:"deck-dior", texture:"68 % sable, 21 % argile", zae:"Bassin arachidier Centre",
+    pluvio:528, saison:108, stress:0.34, ph:6.3, mo:0.9, surface:2.4,
+    historique:"Mil souna (2025) · Niébé (2024) · Arachide (2023)",
+    pressions:["Mildiou du mil","Striga"],
+    base:{ "Arachide":950, "Mil souna":810, "Niébé":520 } },
+  { id:"P-008", nom:"Bas-fond de Baba Garage", commune:"Baba Garage", dept:"Bambey",
+    x:125, y:295, sol:"deck", texture:"41 % sable, 38 % argile", zae:"Bassin arachidier Centre",
+    pluvio:561, saison:112, stress:0.21, ph:6.8, mo:1.4, surface:1.2,
+    historique:"Sorgho (2025) · Maraîchage de contre-saison (2024)",
+    pressions:["Engorgement temporaire","Mildiou du mil"],
+    base:{ "Arachide":880, "Mil souna":940, "Niébé":560 } },
+  { id:"P-031", nom:"Champ de Taïf-Nord", commune:"Taïf", dept:"Mbacké",
+    x:600, y:215, sol:"dior dégradé", texture:"95 % sable, 3 % argile", zae:"Bassin arachidier Nord",
+    pluvio:386, saison:82, stress:0.79, ph:5.4, mo:0.3, surface:3.1,
+    historique:"Arachide en continu depuis 2021, sans restitution organique",
+    pressions:["Déficit hydrique terminal","Salinité légère","Striga"],
+    base:{ "Arachide":640, "Mil souna":520, "Niébé":350 } }
+];
+
+const ACCESSIONS = [
+  { id:"BSN-A-001", nom:"Gerte Guedj", espece:"Arachide", latin:"Arachis hypogaea",
+    village:"Keur Samba Kane", commune:"Ndindy", coop:"Jappoo Ndindy", deposant:"Mbaye Sarr",
+    depot:"14 mars 2026", cycle:90, besoin:420, tol:0.86, sols:["dior","dior dégradé"],
+    resistances:["Déficit hydrique terminal","Rouille de l'arachide"], obs:34,
+    marqueurs:[["AhTE-DT02","Tolérance au déficit hydrique terminal"],["AhLEA-7","Protéines LEA — maintien de la turgescence cellulaire"],["AhRUST-3","Résistance partielle à Puccinia arachidis"]],
+    seq:"ONT R10.4.1 · profondeur 14,2× · N50 32 kb",
+    perf:[["Bassin arachidier Nord",1340,17],["Bassin arachidier Centre",1180,9],["Bassin arachidier Sud",860,4]],
+    conserv:"Conservée à −18 °C · 3 200 g · régénération 2028" },
+  { id:"BSN-A-002", nom:"Gerte Baol Rouge", espece:"Arachide", latin:"Arachis hypogaea",
+    village:"Ngambe", commune:"Lambaye", coop:"And Liggéey Lambaye", deposant:"Astou Faye",
+    depot:"2 avril 2026", cycle:105, besoin:500, tol:0.52, sols:["deck-dior","deck"],
+    resistances:["Rouille de l'arachide"], obs:28,
+    marqueurs:[["AhRUST-3","Résistance partielle à Puccinia arachidis"],["AhPOD-11","Remplissage et rendement au décorticage"]],
+    seq:"ONT R10.4.1 · profondeur 11,8× · N50 28 kb",
+    perf:[["Bassin arachidier Nord",980,6],["Bassin arachidier Centre",1520,15],["Bassin arachidier Sud",1310,7]],
+    conserv:"Conservée à −18 °C · 2 750 g · régénération 2029" },
+  { id:"BSN-A-003", nom:"Ngalag Sud", espece:"Arachide", latin:"Arachis hypogaea",
+    village:"Ngoundiane", commune:"Réfane", coop:"Bokk Jom Réfane", deposant:"Ibrahima Ndiaye",
+    depot:"22 février 2026", cycle:120, besoin:560, tol:0.31, sols:["deck"],
+    resistances:["Engorgement temporaire"], obs:19,
+    marqueurs:[["AhOIL-4","Teneur en huile élevée"],["AhPOD-11","Remplissage et rendement au décorticage"]],
+    seq:"ONT R10.4.1 · profondeur 9,6× · N50 26 kb",
+    perf:[["Bassin arachidier Nord",720,4],["Bassin arachidier Centre",1410,9],["Bassin arachidier Sud",1680,6]],
+    conserv:"Conservée à −18 °C · 1 900 g · régénération 2028" },
+  { id:"BSN-A-004", nom:"Gerte Taïf", espece:"Arachide", latin:"Arachis hypogaea",
+    village:"Darou Marnane", commune:"Taïf", coop:"Jokkalanté Taïf", deposant:"Sokhna Mbacké",
+    depot:"9 mars 2026", cycle:85, besoin:380, tol:0.91, sols:["dior dégradé","dior"],
+    resistances:["Déficit hydrique terminal","Salinité légère"], obs:22,
+    marqueurs:[["AhSOS1-2","Exclusion sodique racinaire — tolérance à la salinité"],["AhTE-DT02","Tolérance au déficit hydrique terminal"]],
+    seq:"ONT R10.4.1 · profondeur 12,4× · N50 34 kb",
+    perf:[["Bassin arachidier Nord",1120,13],["Bassin arachidier Centre",940,6],["Bassin arachidier Sud",610,3]],
+    conserv:"Conservée à −18 °C · 2 100 g · régénération 2029" },
+  { id:"BSN-M-005", nom:"Souna Ndindy", espece:"Mil souna", latin:"Pennisetum glaucum",
+    village:"Keur Ngalgou", commune:"Ndindy", coop:"Jappoo Ndindy", deposant:"Fatou Ka",
+    depot:"14 mars 2026", cycle:75, besoin:350, tol:0.88, sols:["dior","dior dégradé","deck-dior"],
+    resistances:["Déficit hydrique terminal"], obs:41,
+    marqueurs:[["PgDT-LG2","QTL de tolérance à la sécheresse terminale (groupe de liaison 2)"],["PgFT-1","Précocité de floraison"]],
+    seq:"ONT R10.4.1 · profondeur 16,1× · N50 38 kb",
+    perf:[["Bassin arachidier Nord",1080,22],["Bassin arachidier Centre",1240,13],["Bassin arachidier Sud",1150,6]],
+    conserv:"Conservée à −18 °C · 4 400 g · régénération 2027" },
+  { id:"BSN-M-006", nom:"Sanio Baba Garage", espece:"Mil souna", latin:"Pennisetum glaucum",
+    village:"Ndoungoulou", commune:"Baba Garage", coop:"Suxali Baol", deposant:"Modou Diouf",
+    depot:"28 mars 2026", cycle:120, besoin:540, tol:0.34, sols:["deck","deck-dior"],
+    resistances:["Engorgement temporaire"], obs:24,
+    marqueurs:[["PgPHO-3","Sensibilité photopériodique — calage sur la fin de saison"],["PgTIL-5","Tallage élevé"]],
+    seq:"ONT R10.4.1 · profondeur 10,9× · N50 29 kb",
+    perf:[["Bassin arachidier Nord",640,5],["Bassin arachidier Centre",1690,14],["Bassin arachidier Sud",1810,5]],
+    conserv:"Conservée à −18 °C · 3 050 g · régénération 2028" },
+  { id:"BSN-M-007", nom:"Souna Ngoye", espece:"Mil souna", latin:"Pennisetum glaucum",
+    village:"Ngoye-Escale", commune:"Ngoye", coop:"Ndimbalanté Ngoye", deposant:"Aminata Gueye",
+    depot:"5 avril 2026", cycle:90, besoin:430, tol:0.61, sols:["deck-dior","dior"],
+    resistances:["Mildiou du mil"], obs:31,
+    marqueurs:[["PgDM-2","Résistance à Sclerospora graminicola (mildiou)"],["PgFT-1","Précocité de floraison"]],
+    seq:"ONT R10.4.1 · profondeur 13,3× · N50 31 kb",
+    perf:[["Bassin arachidier Nord",890,8],["Bassin arachidier Centre",1470,17],["Bassin arachidier Sud",1320,6]],
+    conserv:"Conservée à −18 °C · 3 600 g · régénération 2028" },
+  { id:"BSN-N-008", nom:"Niébé Yacine Baol", espece:"Niébé", latin:"Vigna unguiculata",
+    village:"Keur Baka", commune:"Dinguiraye", coop:"Jubbanti Dinguiraye", deposant:"Ndèye Sow",
+    depot:"18 mars 2026", cycle:65, besoin:300, tol:0.79, sols:["dior","dior dégradé","deck-dior"],
+    resistances:["Striga","Déficit hydrique terminal"], obs:27,
+    marqueurs:[["VuStr-1","Résistance à Striga gesnerioides (race SG3)"],["VuDT-9","Maintien de la photosynthèse sous déficit hydrique"]],
+    seq:"ONT R10.4.1 · profondeur 15,0× · N50 36 kb",
+    perf:[["Bassin arachidier Nord",720,14],["Bassin arachidier Centre",810,10],["Bassin arachidier Sud",690,3]],
+    conserv:"Conservée à −18 °C · 1 850 g · régénération 2027" },
+  { id:"BSN-N-009", nom:"Niébé Baye Ngagné", espece:"Niébé", latin:"Vigna unguiculata",
+    village:"Touba Kaël", commune:"Kaël", coop:"Fippu Kaël", deposant:"Cheikh Diagne",
+    depot:"30 mars 2026", cycle:75, besoin:340, tol:0.58, sols:["deck-dior","deck"],
+    resistances:["Striga"], obs:18,
+    marqueurs:[["VuStr-1","Résistance à Striga gesnerioides (race SG3)"],["VuTHR-4","Tolérance aux thrips floraux"]],
+    seq:"ONT R10.4.1 · profondeur 9,2× · N50 25 kb",
+    perf:[["Bassin arachidier Nord",610,5],["Bassin arachidier Centre",880,10],["Bassin arachidier Sud",840,3]],
+    conserv:"Conservée à −18 °C · 1 400 g · régénération 2029" },
+  { id:"BSN-N-010", nom:"Niébé Mbourou", espece:"Niébé", latin:"Vigna unguiculata",
+    village:"Keur Ndiaye Lô", commune:"Ndoulo", coop:"Takku Ligeey Ndoulo", deposant:"Yacine Ba",
+    depot:"11 avril 2026", cycle:80, besoin:360, tol:0.72, sols:["dior","deck-dior"],
+    resistances:["Déficit hydrique terminal"], obs:23,
+    marqueurs:[["VuDT-9","Maintien de la photosynthèse sous déficit hydrique"],["VuNOD-2","Nodulation élevée — restitution azotée au sol"]],
+    seq:"ONT R10.4.1 · profondeur 12,0× · N50 30 kb",
+    perf:[["Bassin arachidier Nord",660,9],["Bassin arachidier Centre",790,11],["Bassin arachidier Sud",750,3]],
+    conserv:"Conservée à −18 °C · 2 300 g · régénération 2028" }
+];
+
+/* ---- moteur d'appariement (simulé, mais entièrement calculé) ---- */
+const POIDS = { hydrique:0.35, sol:0.25, biotique:0.20, cycle:0.20 };
+const LIB_CRIT = { hydrique:"Bilan hydrique", sol:"Adaptation pédologique", biotique:"Pressions du champ", cycle:"Cycle / saison utile" };
+const RETENTION = { "dior":0.74, "dior dégradé":0.68, "deck-dior":0.86, "deck":0.95 };
+const AFFINITE = {
+  "dior":{"dior":96,"dior dégradé":80,"deck-dior":66,"deck":30},
+  "dior dégradé":{"dior dégradé":96,"dior":82,"deck-dior":56,"deck":24},
+  "deck-dior":{"deck-dior":96,"dior":68,"dior dégradé":58,"deck":74},
+  "deck":{"deck":96,"deck-dior":76,"dior":32,"dior dégradé":26}
+};
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+
+function affiniteSol(parcelle, acc){
+  return Math.max(...acc.sols.map(s => (AFFINITE[s] && AFFINITE[s][parcelle.sol]) || 20));
+}
+function calcul(parcelle, acc){
+  const eauUtile = Math.round(parcelle.pluvio * RETENTION[parcelle.sol]);
+  const deficit  = acc.besoin - eauUtile;
+  let hydrique;
+  if (deficit <= 0) hydrique = 94 - clamp(-deficit/12, 0, 14);
+  else hydrique = clamp(100 - (deficit/acc.besoin)*185 + acc.tol * clamp(deficit,0,180)/180 * 58, 4, 97);
+
+  const sol = affiniteSol(parcelle, acc);
+
+  let biotique, couvertes = parcelle.pressions.filter(p => acc.resistances.includes(p));
+  if (!parcelle.pressions.length) biotique = 70;
+  else biotique = clamp(32 + (couvertes.length / parcelle.pressions.length) * 66, 32, 98);
+
+  const ecart = acc.cycle - parcelle.saison;
+  const cycle = ecart > 0 ? clamp(96 - ecart*2.6, 3, 96) : clamp(96 - Math.abs(ecart)*0.75, 40, 96);
+
+  const sub = { hydrique:Math.round(hydrique), sol:Math.round(sol), biotique:Math.round(biotique), cycle:Math.round(cycle) };
+  const score = Math.round(Object.keys(POIDS).reduce((t,k) => t + POIDS[k]*sub[k], 0));
+
+  const base = parcelle.base[acc.espece];
+  const attendu = Math.round(base * (1 + (score - 55)/145) / 10) * 10;
+  const gain = Math.round((attendu/base - 1) * 100);
+
+  const conf = acc.obs >= 30 ? "élevée" : (acc.obs >= 20 ? "modérée" : "indicative");
+  return { score, sub, gain, base, attendu, conf, eauUtile, deficit, couvertes, ecart };
+}
+
+/* ---- justification génomique rédigée à partir du calcul ---- */
+function justification(parcelle, acc, r){
+  const ph = [];
+  const mDT = acc.marqueurs.find(m => /hydrique|sécheresse|LEA/i.test(m[1]));
+  if (r.deficit > 0 && acc.tol >= 0.7 && mDT)
+    ph.push(`Le marqueur <b class="mono">${mDT[0]}</b> (${mDT[1].toLowerCase()}) permet de maintenir le remplissage du grain malgré un déficit de ${r.deficit} mm sur la saison.`);
+  else if (r.deficit > 60 && acc.tol < 0.6)
+    ph.push(`Aucun marqueur de tolérance au déficit hydrique n'est caractérisé sur cette accession, pour un déficit estimé à ${r.deficit} mm.`);
+  else if (r.deficit <= 0)
+    ph.push(`Les ${r.eauUtile} mm d'eau utile de la parcelle couvrent intégralement le besoin de l'accession (${acc.besoin} mm).`);
+
+  if (r.couvertes.length)
+    ph.push(`Porte la résistance à : ${r.couvertes.join(", ").toLowerCase()} — ${r.couvertes.length > 1 ? "pressions relevées" : "pression relevée"} sur ce champ.`);
+
+  if (r.sub.sol >= 90) ph.push(`Sélectionnée et éprouvée sur sols ${parcelle.sol}, exactement le profil de la parcelle.`);
+  else if (r.sub.sol < 45) ph.push(`Éprouvée sur sols ${acc.sols.join(" et ")}, éloignés du profil ${parcelle.sol} de la parcelle.`);
+
+  if (r.ecart <= -5) ph.push(`Cycle de ${acc.cycle} j refermé ${Math.abs(r.ecart)} jours avant la fin de la saison utile.`);
+
+  let reserve = null;
+  if (r.ecart > 0) reserve = `Cycle de ${acc.cycle} j pour une saison utile de ${parcelle.saison} j : ${r.ecart} jours de découvert en fin de cycle, risque d'échec du remplissage.`;
+  else if (r.sub.sol < 45) reserve = `Comportement non observé sur sol ${parcelle.sol} — recommandation à confirmer par un essai.`;
+  else if (r.sub.biotique <= 40 && parcelle.pressions.length) reserve = `Aucune résistance caractérisée face à ${parcelle.pressions.join(", ").toLowerCase()}.`;
+
+  return { texte: ph.slice(0,3).join(" "), reserve };
+}
+
+/* ---- carte schématique du Grand Baol ---- */
+const DEPTS = [
+  { n:"BAMBEY", d:"M60,150 L210,105 L265,175 L250,300 L130,330 L55,255 Z", lx:140, ly:225 },
+  { n:"DIOURBEL", d:"M210,105 L400,80 L430,200 L380,320 L250,300 L265,175 Z", lx:320, ly:205 },
+  { n:"MBACKÉ", d:"M400,80 L690,120 L705,290 L560,370 L380,320 L430,200 Z", lx:545, ly:230 }
+];
+const COMMUNES = [[90,200],[130,160],[170,130],[200,190],[150,250],[110,280],[190,270],[230,220],[240,150],[80,240],
+ [260,130],[300,110],[340,140],[380,120],[400,180],[360,210],[310,180],[280,230],[330,260],[390,270],[250,270],
+ [440,140],[490,110],[540,140],[590,120],[640,150],[670,200],[620,240],[560,200],[500,180],[460,240],[520,280],[580,310]];
+
+function svgCarte(mode){
+  const depts = DEPTS.map(d => `
+    <path d="${d.d}" fill="${mode==='couverture' ? 'rgba(46,107,69,.10)' : 'rgba(217,149,12,.07)'}" stroke="#B9A87F" stroke-width="1.2"/>
+    <text x="${d.lx}" y="${d.ly}" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" letter-spacing="3" fill="#9C8B62">${d.n}</text>`).join("");
+
+  const communes = COMMUNES.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#8C7B54" opacity=".55"/>`).join("");
+
+  let couche = "";
+  if (mode === 'couverture'){
+    couche = COMMUNES.concat(COMMUNES.slice(0,7)).map(([x,y],i) => {
+      const dx = ((i*37)%23) - 11, dy = ((i*53)%19) - 9;
+      return `<g><circle cx="${x+dx}" cy="${y+dy}" r="6.5" fill="#D9950C" opacity=".18"/><circle cx="${x+dx}" cy="${y+dy}" r="3.2" fill="#D9950C"/></g>`;
+    }).join("");
+  } else {
+    couche = PARCELLES.map(p => `
+      <g class="pin" data-parcelle="${p.id}" tabindex="0" role="button" aria-label="Parcelle ${p.id}, ${p.commune}">
+        <circle class="halo" cx="${p.x}" cy="${p.y}" r="26"/>
+        <rect x="${p.x-11}" y="${p.y-11}" width="22" height="22" rx="4" fill="#FBF7EE" stroke="#12657F" stroke-width="2"/>
+        <path d="M${p.x-6},${p.y-2} h12 M${p.x-6},${p.y+3} h12 M${p.x-2},${p.y-7} v14" stroke="#2E6B45" stroke-width="1.6" stroke-linecap="round"/>
+        <text x="${p.x}" y="${p.y+27}" text-anchor="middle">${p.commune}</text>
+      </g>`).join("");
+  }
+
+  return `<svg viewBox="0 0 760 420" role="img" aria-label="Carte schématique du Grand Baol">
+    <defs><pattern id="grain" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".8" fill="#C6B285" opacity=".5"/><circle cx="9" cy="8" r=".8" fill="#C6B285" opacity=".5"/>
+    </pattern></defs>
+    <rect width="760" height="420" fill="url(#grain)"/>
+    ${depts}
+    <path d="M60,262 C200,240 330,300 470,250 S660,170 720,190" fill="none" stroke="#B9A87F" stroke-width="1" stroke-dasharray="5 4"/>
+    <text x="700" y="182" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="8.5" fill="#9C8B62">RN3</text>
+    ${communes}
+    ${couche}
+    <text x="24" y="396" font-family="ui-monospace,Menlo,monospace" font-size="9" letter-spacing="1.5" fill="#9C8B62">GRAND BAOL · 33 COMMUNES · 4 000 AGRICULTEURS</text>
+  </svg>
+  <div class="attribution">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#12657F" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+    Données satellitaires · Tolbi
+  </div>`;
+}
+
+/* ---- état ---- */
+let parcelleActive = null, accessionActive = null, langue = "fr";
+
+const $  = (q,r=document) => r.querySelector(q);
+const $$ = (q,r=document) => Array.from(r.querySelectorAll(q));
+const nb = n => n.toLocaleString("fr-FR");
+
+/* ---- écran 1 ---- */
+function renderCarte(){
+  $("#carte-selection").innerHTML = svgCarte("selection");
+  $("#carte-couverture").innerHTML = svgCarte("couverture");
+  $$("#carte-selection .pin").forEach(g => {
+    const act = () => choisirParcelle(g.dataset.parcelle);
+    g.addEventListener("click", act);
+    g.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); act(); }});
+  });
+  $("#carte-selection").insertAdjacentHTML("beforeend", `<div class="legende-carte">
+    <span><i style="background:#FBF7EE;border:2px solid #12657F"></i>Parcelle de démonstration</span>
+    <span><i style="background:#8C7B54;opacity:.6"></i>Commune du réseau</span>
+    <span style="color:var(--encre-3)">Cliquez une parcelle pour lire ses conditions</span></div>`);
+  $("#carte-couverture").insertAdjacentHTML("beforeend", `<div class="legende-carte">
+    <span><i style="background:#D9950C"></i>Coopérative partenaire (40)</span>
+    <span><i style="background:#8C7B54;opacity:.6"></i>Commune couverte (33)</span></div>`);
+}
+
+function panneauVide(){
+  $("#panneau-parcelle").innerHTML = `<div class="vide">
+    <strong>Aucune parcelle sélectionnée</strong>
+    Désignez un champ sur la carte. Ses conditions sont lues dans la couche satellitaire, puis transmises au moteur d'appariement génomique.
+    <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+      <span class="jeton-couche sat">Couche 1 · satellitaire</span>
+      <span class="jeton-couche gen">Couche 2 · génomique</span>
+    </div></div>`;
+}
+
+function choisirParcelle(id){
+  parcelleActive = PARCELLES.find(p => p.id === id);
+  $$("#carte-selection .pin").forEach(g => g.classList.toggle("on", g.dataset.parcelle === id));
+  const p = parcelleActive;
+  $("#panneau-parcelle").innerHTML = `
+    <span class="jeton-couche sat">Couche satellitaire · Tolbi</span>
+    <h2 style="margin-top:10px">${p.nom}</h2>
+    <div class="eyebrow" style="margin:4px 0 14px">${p.commune} · département de ${p.dept} · ${String(p.surface).replace(".",",")} ha · <span class="mono">${p.id}</span></div>
+    <dl>
+      <div class="ligne-donnee"><dt>Zone agro-écologique</dt><dd>${p.zae}</dd></div>
+      <div class="ligne-donnee"><dt>Type de sol</dt><dd>${p.sol}</dd></div>
+      <div class="ligne-donnee"><dt>Texture</dt><dd>${p.texture}</dd></div>
+      <div class="ligne-donnee"><dt>pH · matière organique</dt><dd>${String(p.ph).replace(".",",")} · ${String(p.mo).replace(".",",")} %</dd></div>
+      <div class="ligne-donnee"><dt>Pluviométrie cumulée 2025</dt><dd>${p.pluvio} mm</dd></div>
+      <div class="ligne-donnee"><dt>Eau utile après rétention du sol</dt><dd>${Math.round(p.pluvio*RETENTION[p.sol])} mm</dd></div>
+      <div class="ligne-donnee"><dt>Saison culturale utile</dt><dd>${p.saison} jours</dd></div>
+    </dl>
+    <div style="margin:14px 0 4px;display:flex;justify-content:space-between;font-size:12.5px">
+      <span>Indice de stress hydrique</span><span class="mono">${String(p.stress).replace(".",",")}</span></div>
+    <div class="jauge chaud"><span style="width:${p.stress*100}%"></span></div>
+    <div style="margin-top:16px">
+      <div class="eyebrow" style="margin-bottom:7px">Pressions dominantes relevées</div>
+      <div class="traits">${p.pressions.map(x=>`<span class="trait-chip" style="background:#F6E3DE;border-color:#E5C3BA;color:#8A3421">${x}</span>`).join("")}</div>
+    </div>
+    <div style="margin-top:14px">
+      <div class="eyebrow" style="margin-bottom:5px">Historique cultural</div>
+      <div style="font-size:12.5px;color:var(--encre-2)">${p.historique}</div>
+    </div>
+    <button class="cta" onclick="montrer(2)">Rechercher les variétés adaptées →</button>`;
+}
+
+/* ---- écran 2 ---- */
+function anneau(score, conf, obs){
+  const c1 = 2*Math.PI*54, c2 = 2*Math.PI*41;
+  const pctConf = Math.min(obs/45, 1);
+  return `<div class="anneau"><svg viewBox="0 0 132 132" width="100%" height="100%">
+      <circle cx="66" cy="66" r="54" fill="none" stroke="#E3D7BC" stroke-width="9"/>
+      <circle cx="66" cy="66" r="54" fill="none" stroke="#D9950C" stroke-width="9" stroke-linecap="round"
+        stroke-dasharray="${c1}" stroke-dashoffset="${c1*(1-score/100)}"/>
+      <circle cx="66" cy="66" r="41" fill="none" stroke="#DCEDF3" stroke-width="3.5"/>
+      <circle cx="66" cy="66" r="41" fill="none" stroke="#12657F" stroke-width="3.5" stroke-linecap="round"
+        stroke-dasharray="${c2}" stroke-dashoffset="${c2*(1-pctConf)}"/>
+    </svg>
+    <div class="centre">
+      <div class="valeur">${score}</div>
+      <div class="unite">score</div>
+      <div class="conf">conf. ${conf}</div>
+    </div></div>`;
+}
+
+function renderAppariement(){
+  if (!parcelleActive) choisirParcelle(PARCELLES[0].id);
+  const p = parcelleActive;
+  const res = ACCESSIONS.map(a => ({ a, r: calcul(p, a) })).sort((x,y) => y.r.score - x.r.score);
+
+  $("#bandeau-parcelle").innerHTML = `<div class="bandeau-parcelle">
+    <span class="jeton-couche sat">Couche satellitaire</span>
+    <span class="nom">${p.nom}</span>
+    <span class="fait">sol <b>${p.sol}</b></span>
+    <span class="fait">eau utile <b>${Math.round(p.pluvio*RETENTION[p.sol])} mm</b></span>
+    <span class="fait">saison <b>${p.saison} j</b></span>
+    <span class="fait">stress <b>${String(p.stress).replace(".",",")}</b></span>
+    <button style="margin-left:auto;font-size:12.5px;color:var(--sat);font-weight:600" onclick="montrer(1)">Changer de parcelle</button>
+  </div>`;
+
+  $("#liste-variete").innerHTML = res.map(({a,r}, i) => {
+    const j = justification(p, a, r);
+    return `<article class="carte fiche ${i===0?"rang1":""}">
+      ${i===0 ? '<span class="rang">Recommandation</span>' : `<span class="rang" style="background:var(--sable-2);color:var(--encre-2)">Rang ${i+1}</span>`}
+      ${anneau(r.score, r.conf, a.obs)}
+      <div class="identite">
+        <span class="jeton-couche gen">Banque de semences · ${a.id}</span>
+        <div class="nom-var" style="margin-top:8px">${a.nom}</div>
+        <div class="espece">${a.espece} — ${a.latin} · cycle ${a.cycle} j</div>
+        <div class="eyebrow">Justification génomique</div>
+        <p class="justif">${j.texte}</p>
+        <div class="traits">${a.marqueurs.slice(0,2).map(m=>`<span class="trait-chip">${m[1]}<span class="marq">${m[0]}</span></span>`).join("")}</div>
+        ${j.reserve ? `<p class="justif" style="color:var(--laterite)"><b>Réserve —</b> ${j.reserve}</p>` : ""}
+        <div class="origine">Accession déposée par <b>${a.deposant}</b> · ${a.village}, commune de ${a.commune} · coopérative <b>${a.coop}</b></div>
+      </div>
+      <div class="colonne-droite">
+        <div class="gain">
+          <div class="eyebrow">Rendement attendu</div>
+          <div class="val ${r.gain < 0 ? "perte" : ""}">${r.gain > 0 ? "+" : ""}${r.gain} %</div>
+          <div class="det">${nb(r.attendu)} kg/ha contre ${nb(r.base)} kg/ha en pratique actuelle${r.gain < 0 ? " — non recommandée sur cette parcelle" : ""}</div>
+        </div>
+        <div class="eyebrow" style="margin-bottom:6px">Décomposition du score</div>
+        <div class="decomposition">
+          ${Object.keys(POIDS).map(k => `<div class="critere">
+            <div class="haut"><span>${LIB_CRIT[k]}</span><span><span class="pds">×${String(POIDS[k]).replace("0.","0,")}</span> <b class="mono">${r.sub[k]}</b></span></div>
+            <div class="barre"><span style="width:${r.sub[k]}%;background:${r.sub[k]<45?"var(--laterite)":(k==="hydrique"||k==="cycle"?"var(--sat)":"var(--or)")}"></span></div>
+          </div>`).join("")}
+        </div>
+        <button class="lien-passeport" onclick="ouvrirPasseport('${a.id}')">Passeport de la variété →</button>
+      </div>
+    </article>`;
+  }).join("");
+
+  $("#note-methode").innerHTML = `<b>Comment le score est calculé.</b> Aucun score n'est saisi à la main : chacun est recalculé à l'affichage à partir des conditions de la parcelle et des attributs de l'accession.
+    <span class="formule">score = 0,35 · bilan hydrique + 0,25 · adaptation pédologique + 0,20 · pressions du champ + 0,20 · concordance de cycle</span><br>
+    L'anneau extérieur (or) porte le score d'appariement ; l'anneau intérieur (bleu) porte le niveau de confiance, dérivé du nombre de parcelles où l'accession a été observée.
+    <span style="display:block;margin-top:7px;color:var(--encre-3)">Maquette de démonstration : les données satellitaires sont simulées et le pipeline bio-informatique n'est pas branché. Les valeurs affichées sont cohérentes entre elles et recalculées en direct.</span>`;
+}
+
+/* ---- écran 3 ---- */
+function ouvrirPasseport(id){ accessionActive = ACCESSIONS.find(a => a.id === id); montrer(3); }
+
+function renderPasseport(){
+  const a = accessionActive || ACCESSIONS[0];
+  accessionActive = a;
+  const traits = [...new Set(a.marqueurs.map(m => m[1]))];
+  $("#passeport").innerHTML = `
+    <div class="pp-tete">
+      <div>
+        <div class="code">${a.id} · Banque de Semences Numérique</div>
+        <h1 style="margin-top:6px">${a.nom}</h1>
+        <div class="lat">${a.espece} — ${a.latin}</div>
+      </div>
+      <div style="text-align:right">
+        <div class="eyebrow" style="color:#B9C8BC">Cycle</div>
+        <div class="chiffre" style="font-size:26px;color:var(--or-clair)">${a.cycle} j</div>
+      </div>
+    </div>
+    <div class="pp-corps">
+      <div class="pp-bloc">
+        <h3><span class="jeton-couche gen">Origine de l'accession</span></h3>
+        <dl>
+          <div class="ligne-donnee"><dt>Village d'origine</dt><dd>${a.village}</dd></div>
+          <div class="ligne-donnee"><dt>Commune</dt><dd>${a.commune}</dd></div>
+          <div class="ligne-donnee"><dt>Déposant</dt><dd>${a.deposant}</dd></div>
+          <div class="ligne-donnee"><dt>Coopérative</dt><dd>${a.coop}</dd></div>
+          <div class="ligne-donnee"><dt>Date de dépôt</dt><dd>${a.depot}</dd></div>
+        </dl>
+      </div>
+      <div class="pp-bloc">
+        <h3><span class="jeton-couche gen">Caractérisation génomique</span></h3>
+        <table class="tableau-perf"><thead><tr><th>Marqueur</th><th>Trait associé</th></tr></thead><tbody>
+          ${a.marqueurs.map(m => `<tr><td class="num" style="color:var(--vert);font-weight:600">${m[0]}</td><td>${m[1]}</td></tr>`).join("")}
+        </tbody></table>
+        <div class="sequence">Séquençage Oxford Nanopore · ${a.seq}</div>
+      </div>
+      <div class="pp-bloc pp-large">
+        <h3><span class="jeton-couche sat">Performance observée au champ</span></h3>
+        <table class="tableau-perf"><thead><tr>
+          <th>Zone agro-écologique</th><th>Rendement moyen</th><th>Parcelles observées</th><th>Écart au témoin local</th>
+        </tr></thead><tbody>
+          ${a.perf.map(([z,r,n]) => `<tr><td>${z}</td><td class="num">${nb(r)} kg/ha</td><td class="num">${n}</td>
+            <td class="num" style="color:${r>=900?"var(--vert)":"var(--laterite)"}">${r>=900?"+":""}${Math.round((r-900)/9)} %</td></tr>`).join("")}
+        </tbody></table>
+        <p style="font-size:12px;color:var(--encre-3);margin:10px 0 0">Traits caractérisés : ${traits.join(" · ")}. Statut de conservation : ${a.conserv}.</p>
+      </div>
+    </div>
+    <div class="pacte">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5E05" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <p><b>Pacte de réciprocité.</b> Cette semence demeure la propriété de ${a.deposant} et de la communauté de ${a.village}. Son inscription dans la base ouvre un droit de consultation, jamais un droit d'appropriation : aucun brevet ne peut être déposé sur cette accession, tout usage par un tiers est tracé et notifié à la coopérative ${a.coop}, et le déposant conserve le droit de retirer l'accession de la base.</p>
+    </div>
+    <div style="padding:14px 24px;border-top:1px solid var(--trait);display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+      <button class="lien-passeport" onclick="montrer(2)">← Retour aux recommandations</button>
+      <span style="font-size:11.5px;color:var(--encre-3)">Base hébergée à l'Université de Touba</span>
+    </div>`;
+}
+
+/* ---- écran 4 : registre ---- */
+function renderRegistre(){
+  const fE = $("#f-espece").value, fC = $("#f-commune").value, fT = $("#f-trait").value;
+  const lignes = ACCESSIONS.filter(a =>
+    (!fE || a.espece === fE) && (!fC || a.commune === fC) &&
+    (!fT || a.marqueurs.some(m => m[1] === fT)));
+  $("#corps-registre").innerHTML = lignes.length ? lignes.map(a => `
+    <tr onclick="ouvrirPasseport('${a.id}')">
+      <td class="code">${a.id}</td><td style="font-weight:600">${a.nom}</td>
+      <td><i>${a.latin}</i></td><td>${a.commune}</td><td class="mono">${a.cycle} j</td>
+      <td style="font-size:12px;color:var(--encre-2)">${a.marqueurs.map(m=>m[1]).join(" · ")}</td>
+    </tr>`).join("")
+    : `<tr><td colspan="6" style="padding:24px;text-align:center;color:var(--encre-3)">Aucune accession ne correspond à ces filtres. Élargissez la sélection.</td></tr>`;
+}
+function remplirFiltres(){
+  const uniq = (arr) => [...new Set(arr)].sort();
+  const opts = (sel, vals) => vals.forEach(v => sel.insertAdjacentHTML("beforeend", `<option>${v}</option>`));
+  opts($("#f-espece"), uniq(ACCESSIONS.map(a=>a.espece)));
+  opts($("#f-commune"), uniq(ACCESSIONS.map(a=>a.commune)));
+  opts($("#f-trait"), uniq(ACCESSIONS.flatMap(a=>a.marqueurs.map(m=>m[1]))));
+  ["#f-espece","#f-commune","#f-trait"].forEach(q => $(q).addEventListener("change", renderRegistre));
+}
+
+/* ---- navigation ---- */
+function montrer(n){
+  $$(".ecran").forEach(e => e.classList.remove("on"));
+  $("#ecran-"+n).classList.add("on");
+  $$(".nav-item").forEach(b => b.classList.toggle("on", b.dataset.ecran == n));
+  if (n == 2) renderAppariement();
+  if (n == 3) renderPasseport();
+  window.scrollTo(0, 0);
+}
+
+/* ---- langues ---- */
+const I18N = {
+  en:{ tagline:"Agricultural genomic intelligence", grp_parcours:"Recommendation flow", grp_banque:"Digital seed bank",
+    nav1:"Select the field", nav2:"Variety matching", nav3:"Variety passport", nav4:"Accession registry",
+    nav5:"Coverage map", nav6:"Register an accession", nav7:"Open access",
+    etape1:"Step 01 of 03", etape2:"Step 02 of 03", etape3:"Step 03 of 03",
+    t1:"Which field is yours?", s1:"Pick a field in the Grand Baol. The system reads its conditions from the satellite layer before querying the seed bank.",
+    t2:"Varieties genetically suited to this field", s2:"Each score crosses the field's measured conditions with the accession's genomic markers. The full calculation is shown under every score.",
+    t4:"Accession registry", s4:"Every seed deposited by a cooperative, characterised, then made public. Click a row to open its passport.",
+    t5:"Grand Baol collection network", s5:"The deployment network already exists: partner cooperatives feed the database and are its first users.",
+    t6:"Register a seed in the bank", s6:"The form filled in the field by the cooperative officer. The seed stays the depositor's property: registering opens a right to follow it, not a transfer.",
+    t7:"Open access, under conditions", s7:"Seed heritage is a commons. The database is open to consultation, framed in use, and closed to appropriation.",
+    th_nom:"Local name", th_espece:"Species", th_commune:"Commune", th_cycle:"Cycle", th_traits:"Characterised traits",
+    st_coop:"Partner cooperatives", st_agri:"Farmers in the network", st_com:"Communes covered", st_acc:"Characterised accessions",
+    note_rail:"Database hosted at the University of Touba. Satellite layer provided by Tolbi.",
+    btn_depot:"Save the deposit and generate the reciprocity pact" },
+  wo:{ tagline:"Xam-xamu jiwu ak mbey", grp_parcours:"Yoonu ndimbal", grp_banque:"Bànku jiwu yi",
+    nav1:"Tànn tool bi", nav2:"Jiwu yi mel ak tool bi", nav3:"Kayitu jiwu bi", nav4:"Téereb jiwu yi",
+    nav5:"Karta Baol bi", nav6:"Yóbbu ab jiwu", nav7:"Ubbeeku ci ñépp",
+    t1:"Ban tool nga tànn?", t2:"Jiwu yi gën a mel ak sa tool",
+    t5:"Mbootaay yi ci Baol bi", t7:"Ubbeeku, waaye ak sart" }
+};
+let FR = {};
+function capterFR(){ $$("[data-i18n]").forEach(e => FR[e.dataset.i18n] = e.innerHTML); }
+function traduire(l){
+  langue = l;
+  const d = I18N[l] || {};
+  $$("[data-i18n]").forEach(e => { e.innerHTML = d[e.dataset.i18n] || FR[e.dataset.i18n]; });
+  $$(".langues button").forEach(b => b.classList.toggle("on", b.dataset.lang === l));
+  document.documentElement.lang = l;
+}
+
+/* ---- init ---- */
+capterFR();
+renderCarte();
+panneauVide();
+remplirFiltres();
+renderRegistre();
+
+$$(".nav-item").forEach(b => b.addEventListener("click", () => montrer(b.dataset.ecran)));
+$$(".langues button").forEach(b => b.addEventListener("click", () => traduire(b.dataset.lang)));
+
+let horsLigne = false;
+$("#sync").addEventListener("click", () => {
+  horsLigne = !horsLigne;
+  $("#sync").classList.toggle("hors", horsLigne);
+  $("#sync-txt").textContent = horsLigne ? "Hors ligne · 3 relevés en attente" : "En ligne · synchronisé";
+});
+
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input,textarea,select")) return;
+  if (e.key >= "1" && e.key <= "7") montrer(e.key);
+  const cur = +($(".nav-item.on").dataset.ecran);
+  if (e.key === "ArrowRight" && cur < 7) montrer(cur+1);
+  if (e.key === "ArrowLeft"  && cur > 1) montrer(cur-1);
+});
+</script>
+
+</body>
+</html>
