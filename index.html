@@ -338,6 +338,59 @@ dl{margin:0}
 .acces .badge.restreint{background:var(--laterite)}
 .acces .badge.public{background:var(--sat)}
 
+/* ---------- mention jeu de démonstration ---------- */
+.mention-demo{
+  display:inline-flex;align-items:center;gap:8px;
+  margin:12px 0 0;padding:6px 12px;border-radius:4px;
+  background:var(--or-pale);border:1px dashed var(--or);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:#7A5304;line-height:1.4;
+}
+.mention-demo::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--or);flex:0 0 auto}
+.pp-bloc .mention-demo{margin-top:14px}
+
+/* ---------- groupes d'espèces (écran 2) ---------- */
+.groupe{margin-bottom:30px}
+.groupe-tete{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--vert)}
+.groupe-tete h2{font-size:20px}
+.groupe-info{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--encre-3)}
+.groupe .fiche{margin-bottom:14px}
+
+/* ---------- traits observés ---------- */
+.liste-traits{margin:0;padding-left:18px;font-size:13px;line-height:1.7;color:var(--encre-2)}
+.liste-traits li::marker{color:var(--or)}
+.a-venir{
+  margin-top:14px;padding:12px 14px;border-radius:5px;
+  background:var(--sable);border-left:3px solid var(--or);
+  font-size:12.5px;line-height:1.5;color:var(--encre-2);
+}
+
+/* ---------- feuille de route ---------- */
+.feuille{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.colonne-route{padding:22px 24px}
+.colonne-route.existe{border-left:4px solid var(--vert)}
+.colonne-route.phase2{border-left:4px solid var(--or);background:linear-gradient(180deg,var(--papier),#FDF6E6)}
+.tete-route{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.badge-route{
+  align-self:flex-start;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  padding:4px 9px;border-radius:3px;background:var(--vert);color:#F2EDE0;
+}
+.badge-route.or{background:var(--or);color:#1B2A20}
+.colonne-route ul{margin:0;padding:0;list-style:none}
+.colonne-route li{
+  position:relative;padding:9px 0 9px 26px;border-bottom:1px dotted var(--trait);font-size:13.5px;line-height:1.45;
+}
+.colonne-route li:last-child{border-bottom:none}
+.colonne-route.existe li::before{
+  content:"";position:absolute;left:0;top:13px;width:13px;height:7px;
+  border-left:2px solid var(--vert);border-bottom:2px solid var(--vert);transform:rotate(-45deg);
+}
+.colonne-route.phase2 li::before{
+  content:"";position:absolute;left:2px;top:14px;width:9px;height:9px;border-radius:50%;
+  border:2px dashed var(--or);
+}
+.note-route{margin:16px 0 0;font-size:12px;line-height:1.55;color:var(--encre-3);border-top:1px solid var(--trait);padding-top:12px}
+@media (max-width:900px){ .feuille{grid-template-columns:1fr} }
+
 /* ---------- responsive ---------- */
 @media (max-width:1020px){
   .fiche{grid-template-columns:104px 1fr;gap:16px}
@@ -401,6 +454,8 @@ dl{margin:0}
     <button class="nav-item" data-ecran="5"><span class="num">·</span><span class="lib" data-i18n="nav5">Carte de couverture</span></button>
     <button class="nav-item" data-ecran="6"><span class="num">·</span><span class="lib" data-i18n="nav6">Dépôt d'une accession</span></button>
     <button class="nav-item" data-ecran="7"><span class="num">·</span><span class="lib" data-i18n="nav7">Accès ouvert</span></button>
+    <div class="titre-groupe eyebrow" data-i18n="grp_traj">Trajectoire</div>
+    <button class="nav-item" data-ecran="8"><span class="num">·</span><span class="lib" data-i18n="nav8">Feuille de route</span></button>
     <p class="note" data-i18n="note_rail">Base hébergée à l'Université de Touba. Couche satellitaire fournie par Tolbi.</p>
   </nav>
 
@@ -414,7 +469,10 @@ dl{margin:0}
         <p data-i18n="s1">Désignez un champ du Grand Baol. Le système lit ses conditions à partir de la couche satellitaire avant d'interroger la banque de semences.</p>
       </div>
       <div class="grille-parcelle">
+        <div>
         <div class="carte cadre-carte" id="carte-selection"></div>
+        <div data-mention></div>
+      </div>
         <div class="carte panneau" id="panneau-parcelle"></div>
       </div>
     </section>
@@ -424,8 +482,9 @@ dl{margin:0}
       <div class="fil"><span class="etape" data-i18n="etape2">Étape 02 sur 03</span><span class="barre"></span></div>
       <div class="tete-ecran">
         <h1 data-i18n="t2">Variétés génétiquement adaptées à ce champ</h1>
-        <p data-i18n="s2">Chaque score croise les conditions mesurées de la parcelle avec les marqueurs génomiques de l'accession. Le détail du calcul est affiché sous chaque score.</p>
+        <p data-i18n="s2">Chaque score croise les conditions mesurées de la parcelle avec les caractéristiques agronomiques de l'accession. Le détail du calcul est affiché sous chaque score. Les cultures ne sont pas substituables : les résultats sont classés à l'intérieur de chaque espèce.</p>
       </div>
+      <div data-mention></div>
       <div id="bandeau-parcelle"></div>
       <div class="liste-variete" id="liste-variete"></div>
       <div class="note-methode" id="note-methode"></div>
@@ -446,10 +505,11 @@ dl{margin:0}
       <div class="filtres">
         <select id="f-espece"><option value="">Toutes les espèces</option></select>
         <select id="f-commune"><option value="">Toutes les communes</option></select>
-        <select id="f-trait"><option value="">Tous les traits</option></select>
+        <select id="f-trait"><option value="">Tous les traits observés</option></select>
       </div>
+      <div data-mention></div>
       <table class="registre"><thead><tr>
-        <th>Code</th><th data-i18n="th_nom">Nom local</th><th data-i18n="th_espece">Espèce</th><th data-i18n="th_commune">Commune</th><th data-i18n="th_cycle">Cycle</th><th data-i18n="th_traits">Traits caractérisés</th>
+        <th>Code</th><th data-i18n="th_nom">Nom local</th><th data-i18n="th_espece">Espèce</th><th data-i18n="th_commune">Commune</th><th data-i18n="th_cycle">Cycle</th><th data-i18n="th_traits">Traits observés au champ</th>
       </tr></thead><tbody id="corps-registre"></tbody></table>
     </section>
 
@@ -463,7 +523,7 @@ dl{margin:0}
         <div class="carte stat or"><div class="v">40</div><div class="l" data-i18n="st_coop">Coopératives partenaires</div></div>
         <div class="carte stat vert"><div class="v">4 000</div><div class="l" data-i18n="st_agri">Agriculteurs du réseau</div></div>
         <div class="carte stat sat"><div class="v">33</div><div class="l" data-i18n="st_com">Communes couvertes</div></div>
-        <div class="carte stat"><div class="v">10</div><div class="l" data-i18n="st_acc">Accessions caractérisées</div></div>
+        <div class="carte stat"><div class="v">10</div><div class="l" data-i18n="st_acc">Accessions au registre</div></div>
       </div>
       <div class="carte cadre-carte" id="carte-couverture"></div>
     </section>
@@ -504,13 +564,49 @@ dl{margin:0}
           <span class="badge">Sur convention</span>
           <h3 style="margin-top:10px">Recherche et sélection</h3>
           <p style="font-size:13px;color:var(--encre-2);margin:6px 0 0">ISRA, universités, programmes de sélection variétale.</p>
-          <ul><li>Données génomiques brutes</li><li>Jeux de performance au champ</li><li>Export et interfaçage machine</li><li>Convention signée avec l'Université de Touba</li></ul>
+          <ul><li>Données génomiques brutes <b style="color:var(--or)">— phase 2</b></li><li>Jeux de performance au champ</li><li>Export et interfaçage machine</li><li>Convention signée avec l'Université de Touba</li></ul>
         </div>
         <div class="carte niveau">
           <span class="badge restreint">Réservé au déposant</span>
           <h3 style="margin-top:10px">Propriété et réciprocité</h3>
           <p style="font-size:13px;color:var(--encre-2);margin:6px 0 0">Le déposant et sa communauté d'origine.</p>
           <ul><li>Aucun dépôt de brevet sur une accession de la base</li><li>Traçabilité de tout usage tiers</li><li>Retour de valeur à la coopérative d'origine</li><li>Droit de retrait de l'accession</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 8 -->
+    <section class="ecran" id="ecran-8">
+      <div class="tete-ecran">
+        <h1 data-i18n="t8">Ce qui existe aujourd'hui, ce que le financement permet</h1>
+        <p data-i18n="s8">La génomique est notre trajectoire assumée, pas une prétention actuelle. Cet écran trace la ligne entre les deux.</p>
+      </div>
+      <div class="feuille">
+        <div class="carte colonne-route existe">
+          <div class="tete-route">
+            <span class="badge-route">En service</span>
+            <h2 data-i18n="col_today">Ce qui existe aujourd'hui</h2>
+          </div>
+          <ul>
+            <li>Le réseau de collecte et les coopératives partenaires</li>
+            <li>Le protocole de dépôt et le pacte de réciprocité</li>
+            <li>Le registre des accessions et les passeports</li>
+            <li>Le moteur d'appariement agronomique</li>
+            <li>La couche satellitaire</li>
+            <li>L'organisation du Forum Agricole à l'Université de Touba en 2026</li>
+          </ul>
+        </div>
+        <div class="carte colonne-route phase2">
+          <div class="tete-route">
+            <span class="badge-route or">Phase 2</span>
+            <h2 data-i18n="col_phase2">Ce que le financement permet</h2>
+          </div>
+          <ul>
+            <li>Le séquençage des accessions collectées</li>
+            <li>La caractérisation génomique des traits</li>
+            <li>L'enrichissement du moteur par les données génomiques</li>
+          </ul>
+          <p class="note-route">Le socle technique visé : séquençage Oxford Nanopore, pipelines bio-informatiques, base en accès ouvert hébergée à l'Université de Touba.</p>
         </div>
       </div>
     </section>
@@ -531,110 +627,124 @@ const PARCELLES = [
     x:330, y:150, sol:"dior", texture:"92 % sable, 5 % argile", zae:"Bassin arachidier Nord",
     pluvio:412, saison:94, stress:0.68, ph:5.8, mo:0.4, surface:1.8,
     historique:"Arachide (2025) · Arachide (2024) · Jachère (2023)",
-    pressions:["Déficit hydrique terminal","Rouille de l'arachide"],
-    base:{ "Arachide":780, "Mil souna":620, "Niébé":410 } },
+    pressions:[{n:"Déficit hydrique terminal"},{n:"Rouille de l'arachide",c:["Arachide"]}],
+    base:{ "Arachide":780, "Mil souna":620, "Mil sanio":470, "Niébé":410 } },
   { id:"P-027", nom:"Champ de Ngoye-Escale", commune:"Ngoye", dept:"Bambey",
     x:155, y:225, sol:"deck-dior", texture:"68 % sable, 21 % argile", zae:"Bassin arachidier Centre",
     pluvio:528, saison:108, stress:0.34, ph:6.3, mo:0.9, surface:2.4,
     historique:"Mil souna (2025) · Niébé (2024) · Arachide (2023)",
-    pressions:["Mildiou du mil","Striga"],
-    base:{ "Arachide":950, "Mil souna":810, "Niébé":520 } },
+    pressions:[{n:"Mildiou du mil",c:["Mil"]},{n:"Striga",c:["Mil","Niébé"]}],
+    base:{ "Arachide":950, "Mil souna":810, "Mil sanio":760, "Niébé":520 } },
   { id:"P-008", nom:"Bas-fond de Baba Garage", commune:"Baba Garage", dept:"Bambey",
     x:125, y:295, sol:"deck", texture:"41 % sable, 38 % argile", zae:"Bassin arachidier Centre",
     pluvio:561, saison:112, stress:0.21, ph:6.8, mo:1.4, surface:1.2,
     historique:"Sorgho (2025) · Maraîchage de contre-saison (2024)",
-    pressions:["Engorgement temporaire","Mildiou du mil"],
-    base:{ "Arachide":880, "Mil souna":940, "Niébé":560 } },
+    pressions:[{n:"Engorgement temporaire"},{n:"Mildiou du mil",c:["Mil"]}],
+    base:{ "Arachide":880, "Mil souna":940, "Mil sanio":1020, "Niébé":560 } },
   { id:"P-031", nom:"Champ de Taïf-Nord", commune:"Taïf", dept:"Mbacké",
     x:600, y:215, sol:"dior dégradé", texture:"95 % sable, 3 % argile", zae:"Bassin arachidier Nord",
     pluvio:386, saison:82, stress:0.79, ph:5.4, mo:0.3, surface:3.1,
     historique:"Arachide en continu depuis 2021, sans restitution organique",
-    pressions:["Déficit hydrique terminal","Salinité légère","Striga"],
-    base:{ "Arachide":640, "Mil souna":520, "Niébé":350 } }
+    pressions:[{n:"Déficit hydrique terminal"},{n:"Salinité légère"},{n:"Striga",c:["Mil","Niébé"]}],
+    base:{ "Arachide":640, "Mil souna":520, "Mil sanio":390, "Niébé":350 } }
 ];
 
 const ACCESSIONS = [
-  { id:"BSN-A-001", nom:"Gerte Guedj", espece:"Arachide", latin:"Arachis hypogaea",
+  { id:"BSN-A-001", nom:"Gerte Guedj", culture:"Arachide", espece:"Arachide", latin:"Arachis hypogaea",
     village:"Keur Samba Kane", commune:"Ndindy", coop:"Jappoo Ndindy", deposant:"Mbaye Sarr",
     depot:"14 mars 2026", cycle:90, besoin:420, tol:0.86, sols:["dior","dior dégradé"],
     resistances:["Déficit hydrique terminal","Rouille de l'arachide"], obs:34,
-    marqueurs:[["AhTE-DT02","Tolérance au déficit hydrique terminal"],["AhLEA-7","Protéines LEA — maintien de la turgescence cellulaire"],["AhRUST-3","Résistance partielle à Puccinia arachidis"]],
-    seq:"ONT R10.4.1 · profondeur 14,2× · N50 32 kb",
+    traits:["Remplissage maintenu en fin de saison sèche","Peu atteinte par la rouille","Adaptée aux sols sableux dior"],
+    atout:"Sélectionnée par les producteurs de Ndindy pour tenir les années courtes : les gousses continuent de se remplir quand les pluies s'arrêtent tôt.",
+    limite:"Elle plafonne en année pluvieuse — un excédent d'eau ne se traduit pas chez elle par un gain de gousses.",
     perf:[["Bassin arachidier Nord",1340,17],["Bassin arachidier Centre",1180,9],["Bassin arachidier Sud",860,4]],
     conserv:"Conservée à −18 °C · 3 200 g · régénération 2028" },
-  { id:"BSN-A-002", nom:"Gerte Baol Rouge", espece:"Arachide", latin:"Arachis hypogaea",
+  { id:"BSN-A-002", nom:"Gerte Baol Rouge", culture:"Arachide", espece:"Arachide", latin:"Arachis hypogaea",
     village:"Ngambe", commune:"Lambaye", coop:"And Liggéey Lambaye", deposant:"Astou Faye",
     depot:"2 avril 2026", cycle:105, besoin:500, tol:0.52, sols:["deck-dior","deck"],
     resistances:["Rouille de l'arachide"], obs:28,
-    marqueurs:[["AhRUST-3","Résistance partielle à Puccinia arachidis"],["AhPOD-11","Remplissage et rendement au décorticage"]],
-    seq:"ONT R10.4.1 · profondeur 11,8× · N50 28 kb",
+    traits:["Port érigé, récolte mécanisable","Fort rendement au décorticage","Peu atteinte par la rouille"],
+    atout:"Port érigé et remplissage régulier sur sols lourds : c'est l'accession qui donne le meilleur rendement au décorticage dans tout le réseau.",
+    limite:"Elle décroche nettement dès que la pluie utile descend sous 450 mm.",
     perf:[["Bassin arachidier Nord",980,6],["Bassin arachidier Centre",1520,15],["Bassin arachidier Sud",1310,7]],
     conserv:"Conservée à −18 °C · 2 750 g · régénération 2029" },
-  { id:"BSN-A-003", nom:"Ngalag Sud", espece:"Arachide", latin:"Arachis hypogaea",
+  { id:"BSN-A-003", nom:"Ngalag Sud", culture:"Arachide", espece:"Arachide", latin:"Arachis hypogaea",
     village:"Ngoundiane", commune:"Réfane", coop:"Bokk Jom Réfane", deposant:"Ibrahima Ndiaye",
     depot:"22 février 2026", cycle:120, besoin:560, tol:0.31, sols:["deck"],
     resistances:["Engorgement temporaire"], obs:19,
-    marqueurs:[["AhOIL-4","Teneur en huile élevée"],["AhPOD-11","Remplissage et rendement au décorticage"]],
-    seq:"ONT R10.4.1 · profondeur 9,6× · N50 26 kb",
+    traits:["Fort potentiel en bas-fond","Supporte l'engorgement temporaire","Teneur en huile élevée"],
+    atout:"Variété tardive à fort potentiel, la seule du réseau qui supporte l'engorgement temporaire des bas-fonds argileux.",
+    limite:"Exigeante en eau comme en durée de saison : hors bas-fond, elle n'arrive pas au bout de son cycle.",
     perf:[["Bassin arachidier Nord",720,4],["Bassin arachidier Centre",1410,9],["Bassin arachidier Sud",1680,6]],
     conserv:"Conservée à −18 °C · 1 900 g · régénération 2028" },
-  { id:"BSN-A-004", nom:"Gerte Taïf", espece:"Arachide", latin:"Arachis hypogaea",
+  { id:"BSN-A-004", nom:"Gerte Taïf", culture:"Arachide", espece:"Arachide", latin:"Arachis hypogaea",
     village:"Darou Marnane", commune:"Taïf", coop:"Jokkalanté Taïf", deposant:"Sokhna Mbacké",
     depot:"9 mars 2026", cycle:85, besoin:380, tol:0.91, sols:["dior dégradé","dior"],
     resistances:["Déficit hydrique terminal","Salinité légère"], obs:22,
-    marqueurs:[["AhSOS1-2","Exclusion sodique racinaire — tolérance à la salinité"],["AhTE-DT02","Tolérance au déficit hydrique terminal"]],
-    seq:"ONT R10.4.1 · profondeur 12,4× · N50 34 kb",
+    traits:["Produit sur sols dégradés","Supporte une salinité légère","Cycle très court, 85 jours"],
+    atout:"La plus rustique du réseau : elle produit encore sur les sols épuisés et légèrement salés de Mbacké, là où les autres arachides avortent.",
+    limite:"Petites gousses et potentiel modeste — c'est une accession de sécurité alimentaire, pas de rendement.",
     perf:[["Bassin arachidier Nord",1120,13],["Bassin arachidier Centre",940,6],["Bassin arachidier Sud",610,3]],
     conserv:"Conservée à −18 °C · 2 100 g · régénération 2029" },
-  { id:"BSN-M-005", nom:"Souna Ndindy", espece:"Mil souna", latin:"Pennisetum glaucum",
+  { id:"BSN-M-005", nom:"Souna Ndindy", culture:"Mil", espece:"Mil souna", latin:"Pennisetum glaucum",
     village:"Keur Ngalgou", commune:"Ndindy", coop:"Jappoo Ndindy", deposant:"Fatou Ka",
     depot:"14 mars 2026", cycle:75, besoin:350, tol:0.88, sols:["dior","dior dégradé","deck-dior"],
     resistances:["Déficit hydrique terminal"], obs:41,
-    marqueurs:[["PgDT-LG2","QTL de tolérance à la sécheresse terminale (groupe de liaison 2)"],["PgFT-1","Précocité de floraison"]],
-    seq:"ONT R10.4.1 · profondeur 16,1× · N50 38 kb",
+    traits:["Cycle extra-hâtif, 75 jours","Épiaison avant l'arrêt des pluies","Adapté aux sols sableux dior"],
+    atout:"Mil extra-hâtif : il boucle son cycle en 75 jours et échappe à la sécheresse de fin d'hivernage au lieu de la subir.",
+    limite:"Panicules courtes : sur une saison longue, il laisse du potentiel inexploité au champ.",
     perf:[["Bassin arachidier Nord",1080,22],["Bassin arachidier Centre",1240,13],["Bassin arachidier Sud",1150,6]],
     conserv:"Conservée à −18 °C · 4 400 g · régénération 2027" },
-  { id:"BSN-M-006", nom:"Sanio Baba Garage", espece:"Mil souna", latin:"Pennisetum glaucum",
+  { id:"BSN-M-006", nom:"Sanio Baba Garage", culture:"Mil", espece:"Mil sanio", latin:"Pennisetum glaucum",
     village:"Ndoungoulou", commune:"Baba Garage", coop:"Suxali Baol", deposant:"Modou Diouf",
     depot:"28 mars 2026", cycle:120, besoin:540, tol:0.34, sols:["deck","deck-dior"],
     resistances:["Engorgement temporaire"], obs:24,
-    marqueurs:[["PgPHO-3","Sensibilité photopériodique — calage sur la fin de saison"],["PgTIL-5","Tallage élevé"]],
-    seq:"ONT R10.4.1 · profondeur 10,9× · N50 29 kb",
+    traits:["Cycle long, calé sur la fin d'hivernage","Tallage élevé","Tient les bas-fonds argileux"],
+    atout:"Mil de bas-fond semé tôt et récolté tard, avec un tallage qui lui fait occuper tout l'espace disponible sur sol lourd.",
+    limite:"Son cycle long le rend inutilisable partout où la saison des pluies se referme avant 110 jours.",
     perf:[["Bassin arachidier Nord",640,5],["Bassin arachidier Centre",1690,14],["Bassin arachidier Sud",1810,5]],
     conserv:"Conservée à −18 °C · 3 050 g · régénération 2028" },
-  { id:"BSN-M-007", nom:"Souna Ngoye", espece:"Mil souna", latin:"Pennisetum glaucum",
+  { id:"BSN-M-007", nom:"Souna Ngoye", culture:"Mil", espece:"Mil souna", latin:"Pennisetum glaucum",
     village:"Ngoye-Escale", commune:"Ngoye", coop:"Ndimbalanté Ngoye", deposant:"Aminata Gueye",
     depot:"5 avril 2026", cycle:90, besoin:430, tol:0.61, sols:["deck-dior","dior"],
     resistances:["Mildiou du mil"], obs:31,
-    marqueurs:[["PgDM-2","Résistance à Sclerospora graminicola (mildiou)"],["PgFT-1","Précocité de floraison"]],
-    seq:"ONT R10.4.1 · profondeur 13,3× · N50 31 kb",
+    traits:["Reste sain en parcelle infestée de mildiou","Épiaison groupée","Adapté aux sols deck-dior"],
+    atout:"Le seul mil du réseau qui reste sain là où le mildiou s'installe : les parcelles suivies à Ngoye ne montrent presque pas de pieds atteints.",
+    limite:"Sensible au manque d'eau de fin de cycle si les pluies s'arrêtent avant la mi-octobre.",
     perf:[["Bassin arachidier Nord",890,8],["Bassin arachidier Centre",1470,17],["Bassin arachidier Sud",1320,6]],
     conserv:"Conservée à −18 °C · 3 600 g · régénération 2028" },
-  { id:"BSN-N-008", nom:"Niébé Yacine Baol", espece:"Niébé", latin:"Vigna unguiculata",
+  { id:"BSN-N-008", nom:"Niébé Yacine Baol", culture:"Niébé", espece:"Niébé", latin:"Vigna unguiculata",
     village:"Keur Baka", commune:"Dinguiraye", coop:"Jubbanti Dinguiraye", deposant:"Ndèye Sow",
     depot:"18 mars 2026", cycle:65, besoin:300, tol:0.79, sols:["dior","dior dégradé","deck-dior"],
     resistances:["Striga","Déficit hydrique terminal"], obs:27,
-    marqueurs:[["VuStr-1","Résistance à Striga gesnerioides (race SG3)"],["VuDT-9","Maintien de la photosynthèse sous déficit hydrique"]],
-    seq:"ONT R10.4.1 · profondeur 15,0× · N50 36 kb",
+    traits:["Pas d'attaque de Striga observée","Cycle extra-hâtif, 65 jours","Feuillage maintenu en période sèche"],
+    atout:"Niébé extra-hâtif qui n'entretient pas le Striga : premier récolté du réseau, il couvre la période de soudure alimentaire.",
+    limite:"Fanes peu abondantes — peu d'intérêt pour l'alimentation du bétail en fin de campagne.",
     perf:[["Bassin arachidier Nord",720,14],["Bassin arachidier Centre",810,10],["Bassin arachidier Sud",690,3]],
     conserv:"Conservée à −18 °C · 1 850 g · régénération 2027" },
-  { id:"BSN-N-009", nom:"Niébé Baye Ngagné", espece:"Niébé", latin:"Vigna unguiculata",
+  { id:"BSN-N-009", nom:"Niébé Baye Ngagné", culture:"Niébé", espece:"Niébé", latin:"Vigna unguiculata",
     village:"Touba Kaël", commune:"Kaël", coop:"Fippu Kaël", deposant:"Cheikh Diagne",
     depot:"30 mars 2026", cycle:75, besoin:340, tol:0.58, sols:["deck-dior","deck"],
     resistances:["Striga"], obs:18,
-    marqueurs:[["VuStr-1","Résistance à Striga gesnerioides (race SG3)"],["VuTHR-4","Tolérance aux thrips floraux"]],
-    seq:"ONT R10.4.1 · profondeur 9,2× · N50 25 kb",
+    traits:["Double usage grain et fane","Pas d'attaque de Striga observée","Peu attaqué par les thrips"],
+    atout:"Double usage grain et fane, très demandé par les éleveurs du Baol, et peu attaqué par les thrips au moment de la floraison.",
+    limite:"Suivi sur 18 parcelles seulement : la recommandation demande à être confirmée par une campagne de plus.",
     perf:[["Bassin arachidier Nord",610,5],["Bassin arachidier Centre",880,10],["Bassin arachidier Sud",840,3]],
     conserv:"Conservée à −18 °C · 1 400 g · régénération 2029" },
-  { id:"BSN-N-010", nom:"Niébé Mbourou", espece:"Niébé", latin:"Vigna unguiculata",
+  { id:"BSN-N-010", nom:"Niébé Mbourou", culture:"Niébé", espece:"Niébé", latin:"Vigna unguiculata",
     village:"Keur Ndiaye Lô", commune:"Ndoulo", coop:"Takku Ligeey Ndoulo", deposant:"Yacine Ba",
     depot:"11 avril 2026", cycle:80, besoin:360, tol:0.72, sols:["dior","deck-dior"],
     resistances:["Déficit hydrique terminal"], obs:23,
-    marqueurs:[["VuDT-9","Maintien de la photosynthèse sous déficit hydrique"],["VuNOD-2","Nodulation élevée — restitution azotée au sol"]],
-    seq:"ONT R10.4.1 · profondeur 12,0× · N50 30 kb",
+    traits:["Nodulation abondante, sol enrichi en azote","Feuillage maintenu en période sèche","Bon comportement en rotation après arachide"],
+    atout:"Sa nodulation abondante laisse le sol plus riche en azote pour la culture suivante : c'est l'accession de rotation derrière l'arachide.",
+    limite:"Sensible au Striga — à écarter des parcelles déjà infestées.",
     perf:[["Bassin arachidier Nord",660,9],["Bassin arachidier Centre",790,11],["Bassin arachidier Sud",750,3]],
     conserv:"Conservée à −18 °C · 2 300 g · régénération 2028" }
 ];
+
+/* Mention de démonstration — élément réutilisable.
+   Pour la retirer le jour de l'intégration FERCAB : vider cette chaîne. */
+const MENTION_DEMO = `<div class="mention-demo">Jeu de données de démonstration — intégration des données FERCAB en cours</div>`;
 
 /* ---- moteur d'appariement (simulé, mais entièrement calculé) ---- */
 const POIDS = { hydrique:0.35, sol:0.25, biotique:0.20, cycle:0.20 };
@@ -652,17 +762,17 @@ function affiniteSol(parcelle, acc){
   return Math.max(...acc.sols.map(s => (AFFINITE[s] && AFFINITE[s][parcelle.sol]) || 20));
 }
 function calcul(parcelle, acc){
-  const eauUtile = Math.round(parcelle.pluvio * RETENTION[parcelle.sol]);
-  const deficit  = acc.besoin - eauUtile;
+  const pluieEff = Math.round(parcelle.pluvio * RETENTION[parcelle.sol]);
+  const deficit  = acc.besoin - pluieEff;
   let hydrique;
   if (deficit <= 0) hydrique = 94 - clamp(-deficit/12, 0, 14);
   else hydrique = clamp(100 - (deficit/acc.besoin)*185 + acc.tol * clamp(deficit,0,180)/180 * 58, 4, 97);
 
   const sol = affiniteSol(parcelle, acc);
 
-  let biotique, couvertes = parcelle.pressions.filter(p => acc.resistances.includes(p));
-  if (!parcelle.pressions.length) biotique = 70;
-  else biotique = clamp(32 + (couvertes.length / parcelle.pressions.length) * 66, 32, 98);
+  const pertinentes = parcelle.pressions.filter(x => !x.c || x.c.includes(acc.culture)).map(x => x.n);
+  const couvertes = pertinentes.filter(x => acc.resistances.includes(x));
+  const biotique = pertinentes.length ? clamp(32 + (couvertes.length / pertinentes.length) * 66, 32, 98) : 70;
 
   const ecart = acc.cycle - parcelle.saison;
   const cycle = ecart > 0 ? clamp(96 - ecart*2.6, 3, 96) : clamp(96 - Math.abs(ecart)*0.75, 40, 96);
@@ -675,32 +785,59 @@ function calcul(parcelle, acc){
   const gain = Math.round((attendu/base - 1) * 100);
 
   const conf = acc.obs >= 30 ? "élevée" : (acc.obs >= 20 ? "modérée" : "indicative");
-  return { score, sub, gain, base, attendu, conf, eauUtile, deficit, couvertes, ecart };
+  return { score, sub, gain, base, attendu, conf, pluieEff, deficit, couvertes, pertinentes, ecart };
 }
 
-/* ---- justification génomique rédigée à partir du calcul ---- */
+/* ---- justification agronomique : propre à chaque accession ---- */
 function justification(parcelle, acc, r){
-  const ph = [];
-  const mDT = acc.marqueurs.find(m => /hydrique|sécheresse|LEA/i.test(m[1]));
-  if (r.deficit > 0 && acc.tol >= 0.7 && mDT)
-    ph.push(`Le marqueur <b class="mono">${mDT[0]}</b> (${mDT[1].toLowerCase()}) permet de maintenir le remplissage du grain malgré un déficit de ${r.deficit} mm sur la saison.`);
-  else if (r.deficit > 60 && acc.tol < 0.6)
-    ph.push(`Aucun marqueur de tolérance au déficit hydrique n'est caractérisé sur cette accession, pour un déficit estimé à ${r.deficit} mm.`);
-  else if (r.deficit <= 0)
-    ph.push(`Les ${r.eauUtile} mm d'eau utile de la parcelle couvrent intégralement le besoin de l'accession (${acc.besoin} mm).`);
+  const v = ACCESSIONS.indexOf(acc) % 3;          // variante de formulation
+  const ph = [acc.atout];
 
-  if (r.couvertes.length)
-    ph.push(`Porte la résistance à : ${r.couvertes.join(", ").toLowerCase()} — ${r.couvertes.length > 1 ? "pressions relevées" : "pression relevée"} sur ce champ.`);
+  if (r.deficit > 0 && acc.tol >= 0.7){
+    ph.push([
+      `Sur ce champ, ${parcelle.pluvio} mm de pluie et un déficit estimé à ${r.deficit} mm : exactement la situation que cette accession traverse sans décrocher.`,
+      `Le déficit de ${r.deficit} mm calculé ici reste dans la plage où le comportement de l'accession est documenté.`,
+      `Il manque ${r.deficit} mm sur la saison de cette parcelle — la rusticité de l'accession est ici l'argument décisif.`
+    ][v]);
+  } else if (r.deficit > 50 && acc.tol < 0.65){
+    ph.push([
+      `Or ce champ n'apporte que ${r.pluieEff} mm de pluie efficace pour un besoin de ${acc.besoin} mm : ${r.deficit} mm manquent à l'appel.`,
+      `Ce champ lui refuse ${r.deficit} mm sur son besoin de ${acc.besoin} mm.`,
+      `Avec ${r.pluieEff} mm de pluie efficace seulement, la parcelle reste ${r.deficit} mm sous son besoin.`
+    ][v]);
+  } else if (r.deficit <= 0){
+    ph.push([
+      `Les ${r.pluieEff} mm de pluie efficace de la parcelle couvrent la totalité de son besoin (${acc.besoin} mm).`,
+      `Le besoin en eau de l'accession (${acc.besoin} mm) est intégralement couvert par les ${r.pluieEff} mm de pluie efficace du champ.`,
+      `Côté eau, la parcelle est confortable : ${r.pluieEff} mm de pluie efficace pour ${acc.besoin} mm nécessaires.`
+    ][v]);
+  }
 
-  if (r.sub.sol >= 90) ph.push(`Sélectionnée et éprouvée sur sols ${parcelle.sol}, exactement le profil de la parcelle.`);
-  else if (r.sub.sol < 45) ph.push(`Éprouvée sur sols ${acc.sols.join(" et ")}, éloignés du profil ${parcelle.sol} de la parcelle.`);
+  if (r.couvertes.length){
+    ph.push([
+      `Tolérance documentée face aux contraintes du champ : ${r.couvertes.join(", ").toLowerCase()}.`,
+      `Les contraintes relevées ici — ${r.couvertes.join(", ").toLowerCase()} — font partie de celles que cette accession encaisse.`,
+      `Le comportement face à ${r.couvertes.join(" et ").toLowerCase()} est documenté sur les parcelles de suivi.`
+    ][v]);
+  } else if (r.sub.sol >= 90){
+    ph.push([
+      `Accession éprouvée sur sols ${parcelle.sol}, exactement le profil du champ.`,
+      `Le sol ${parcelle.sol} de la parcelle correspond au terroir d'origine de l'accession.`,
+      `Profil pédologique identique à celui de ses parcelles de référence : sol ${parcelle.sol}.`
+    ][v]);
+  } else if (r.sub.sol < 45){
+    ph.push(`Accession conduite sur sols ${acc.sols.join(" et ")}, éloignés du profil ${parcelle.sol} de ce champ.`);
+  } else if (r.ecart <= -5){
+    ph.push(`Son cycle de ${acc.cycle} j se referme ${Math.abs(r.ecart)} jours avant la fin de la saison utile.`);
+  }
 
-  if (r.ecart <= -5) ph.push(`Cycle de ${acc.cycle} j refermé ${Math.abs(r.ecart)} jours avant la fin de la saison utile.`);
-
-  let reserve = null;
-  if (r.ecart > 0) reserve = `Cycle de ${acc.cycle} j pour une saison utile de ${parcelle.saison} j : ${r.ecart} jours de découvert en fin de cycle, risque d'échec du remplissage.`;
-  else if (r.sub.sol < 45) reserve = `Comportement non observé sur sol ${parcelle.sol} — recommandation à confirmer par un essai.`;
-  else if (r.sub.biotique <= 40 && parcelle.pressions.length) reserve = `Aucune résistance caractérisée face à ${parcelle.pressions.join(", ").toLowerCase()}.`;
+  let reserve = acc.limite;
+  if (r.ecart > 0)
+    reserve += ` Ici, ${r.ecart} jours de découvert entre son cycle (${acc.cycle} j) et la saison utile de la parcelle (${parcelle.saison} j).`;
+  else if (r.sub.sol < 45)
+    reserve += ` Aucune observation sur sol ${parcelle.sol} : recommandation à confirmer par un essai.`;
+  else if (r.sub.biotique <= 40 && r.pertinentes.length)
+    reserve += ` Aucune tolérance documentée face aux contraintes relevées ici : ${r.pertinentes.join(", ").toLowerCase()}.`;
 
   return { texte: ph.slice(0,3).join(" "), reserve };
 }
@@ -784,10 +921,10 @@ function renderCarte(){
 function panneauVide(){
   $("#panneau-parcelle").innerHTML = `<div class="vide">
     <strong>Aucune parcelle sélectionnée</strong>
-    Désignez un champ sur la carte. Ses conditions sont lues dans la couche satellitaire, puis transmises au moteur d'appariement génomique.
+    Désignez un champ sur la carte. Ses conditions sont lues dans la couche satellitaire, puis transmises au moteur d'appariement agronomique.
     <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
       <span class="jeton-couche sat">Couche 1 · satellitaire</span>
-      <span class="jeton-couche gen">Couche 2 · génomique</span>
+      <span class="jeton-couche gen">Couche 2 · appariement variétal</span>
     </div></div>`;
 }
 
@@ -805,7 +942,7 @@ function choisirParcelle(id){
       <div class="ligne-donnee"><dt>Texture</dt><dd>${p.texture}</dd></div>
       <div class="ligne-donnee"><dt>pH · matière organique</dt><dd>${String(p.ph).replace(".",",")} · ${String(p.mo).replace(".",",")} %</dd></div>
       <div class="ligne-donnee"><dt>Pluviométrie cumulée 2025</dt><dd>${p.pluvio} mm</dd></div>
-      <div class="ligne-donnee"><dt>Eau utile après rétention du sol</dt><dd>${Math.round(p.pluvio*RETENTION[p.sol])} mm</dd></div>
+      <div class="ligne-donnee"><dt>Pluie efficace estimée</dt><dd>${Math.round(p.pluvio*RETENTION[p.sol])} mm</dd></div>
       <div class="ligne-donnee"><dt>Saison culturale utile</dt><dd>${p.saison} jours</dd></div>
     </dl>
     <div style="margin:14px 0 4px;display:flex;justify-content:space-between;font-size:12.5px">
@@ -813,7 +950,7 @@ function choisirParcelle(id){
     <div class="jauge chaud"><span style="width:${p.stress*100}%"></span></div>
     <div style="margin-top:16px">
       <div class="eyebrow" style="margin-bottom:7px">Pressions dominantes relevées</div>
-      <div class="traits">${p.pressions.map(x=>`<span class="trait-chip" style="background:#F6E3DE;border-color:#E5C3BA;color:#8A3421">${x}</span>`).join("")}</div>
+      <div class="traits">${p.pressions.map(x=>`<span class="trait-chip" style="background:#F6E3DE;border-color:#E5C3BA;color:#8A3421">${x.n}${x.c?` <span class="marq">${x.c.join(" · ").toLowerCase()}</span>`:""}</span>`).join("")}</div>
     </div>
     <div style="margin-top:14px">
       <div class="eyebrow" style="margin-bottom:5px">Historique cultural</div>
@@ -850,25 +987,36 @@ function renderAppariement(){
     <span class="jeton-couche sat">Couche satellitaire</span>
     <span class="nom">${p.nom}</span>
     <span class="fait">sol <b>${p.sol}</b></span>
-    <span class="fait">eau utile <b>${Math.round(p.pluvio*RETENTION[p.sol])} mm</b></span>
+    <span class="fait">pluviométrie <b>${p.pluvio} mm</b></span>
     <span class="fait">saison <b>${p.saison} j</b></span>
     <span class="fait">stress <b>${String(p.stress).replace(".",",")}</b></span>
     <button style="margin-left:auto;font-size:12.5px;color:var(--sat);font-weight:600" onclick="montrer(1)">Changer de parcelle</button>
   </div>`;
 
-  $("#liste-variete").innerHTML = res.map(({a,r}, i) => {
-    const j = justification(p, a, r);
-    return `<article class="carte fiche ${i===0?"rang1":""}">
+  const groupes = {};
+  res.forEach(o => { (groupes[o.a.culture] = groupes[o.a.culture] || []).push(o); });
+  const ordre = Object.keys(groupes).sort((x,y) => groupes[y][0].r.score - groupes[x][0].r.score);
+
+  $("#liste-variete").innerHTML = ordre.map(cult => {
+    const lot = groupes[cult];
+    return `<section class="groupe">
+      <header class="groupe-tete">
+        <h2>${cult}</h2>
+        <span class="groupe-info">${lot.length} accession${lot.length>1?"s":""} de la banque · rendement de référence sur cette parcelle ${nb(p.base[lot[0].a.espece])} kg/ha</span>
+      </header>
+      ${lot.map(({a,r}, i) => {
+        const j = justification(p, a, r);
+        return `<article class="carte fiche ${i===0?"rang1":""}">
       ${i===0 ? '<span class="rang">Recommandation</span>' : `<span class="rang" style="background:var(--sable-2);color:var(--encre-2)">Rang ${i+1}</span>`}
       ${anneau(r.score, r.conf, a.obs)}
       <div class="identite">
         <span class="jeton-couche gen">Banque de semences · ${a.id}</span>
         <div class="nom-var" style="margin-top:8px">${a.nom}</div>
         <div class="espece">${a.espece} — ${a.latin} · cycle ${a.cycle} j</div>
-        <div class="eyebrow">Justification génomique</div>
+        <div class="eyebrow">Justification agronomique</div>
         <p class="justif">${j.texte}</p>
-        <div class="traits">${a.marqueurs.slice(0,2).map(m=>`<span class="trait-chip">${m[1]}<span class="marq">${m[0]}</span></span>`).join("")}</div>
-        ${j.reserve ? `<p class="justif" style="color:var(--laterite)"><b>Réserve —</b> ${j.reserve}</p>` : ""}
+        <div class="traits">${a.traits.slice(0,3).map(t=>`<span class="trait-chip">${t}</span>`).join("")}</div>
+        <p class="justif" style="color:var(--laterite)"><b>Réserve —</b> ${j.reserve}</p>
         <div class="origine">Accession déposée par <b>${a.deposant}</b> · ${a.village}, commune de ${a.commune} · coopérative <b>${a.coop}</b></div>
       </div>
       <div class="colonne-droite">
@@ -887,12 +1035,14 @@ function renderAppariement(){
         <button class="lien-passeport" onclick="ouvrirPasseport('${a.id}')">Passeport de la variété →</button>
       </div>
     </article>`;
+      }).join("")}
+    </section>`;
   }).join("");
 
   $("#note-methode").innerHTML = `<b>Comment le score est calculé.</b> Aucun score n'est saisi à la main : chacun est recalculé à l'affichage à partir des conditions de la parcelle et des attributs de l'accession.
     <span class="formule">score = 0,35 · bilan hydrique + 0,25 · adaptation pédologique + 0,20 · pressions du champ + 0,20 · concordance de cycle</span><br>
     L'anneau extérieur (or) porte le score d'appariement ; l'anneau intérieur (bleu) porte le niveau de confiance, dérivé du nombre de parcelles où l'accession a été observée.
-    <span style="display:block;margin-top:7px;color:var(--encre-3)">Maquette de démonstration : les données satellitaires sont simulées et le pipeline bio-informatique n'est pas branché. Les valeurs affichées sont cohérentes entre elles et recalculées en direct.</span>`;
+    <span style="display:block;margin-top:7px;color:var(--encre-3)">Maquette de démonstration : les données satellitaires sont simulées et le jeu de données est un échantillon maîtrisé. Les valeurs affichées sont cohérentes entre elles et recalculées à chaque affichage.</span>`;
 }
 
 /* ---- écran 3 ---- */
@@ -901,7 +1051,6 @@ function ouvrirPasseport(id){ accessionActive = ACCESSIONS.find(a => a.id === id
 function renderPasseport(){
   const a = accessionActive || ACCESSIONS[0];
   accessionActive = a;
-  const traits = [...new Set(a.marqueurs.map(m => m[1]))];
   $("#passeport").innerHTML = `
     <div class="pp-tete">
       <div>
@@ -923,14 +1072,16 @@ function renderPasseport(){
           <div class="ligne-donnee"><dt>Déposant</dt><dd>${a.deposant}</dd></div>
           <div class="ligne-donnee"><dt>Coopérative</dt><dd>${a.coop}</dd></div>
           <div class="ligne-donnee"><dt>Date de dépôt</dt><dd>${a.depot}</dd></div>
+          <div class="ligne-donnee"><dt>Parcelles suivies</dt><dd>${a.obs}</dd></div>
         </dl>
       </div>
       <div class="pp-bloc">
-        <h3><span class="jeton-couche gen">Caractérisation génomique</span></h3>
-        <table class="tableau-perf"><thead><tr><th>Marqueur</th><th>Trait associé</th></tr></thead><tbody>
-          ${a.marqueurs.map(m => `<tr><td class="num" style="color:var(--vert);font-weight:600">${m[0]}</td><td>${m[1]}</td></tr>`).join("")}
-        </tbody></table>
-        <div class="sequence">Séquençage Oxford Nanopore · ${a.seq}</div>
+        <h3><span class="jeton-couche gen">Traits observés au champ</span></h3>
+        <ul class="liste-traits">${a.traits.map(t => `<li>${t}</li>`).join("")}</ul>
+        <div class="a-venir">
+          <b>Phase 2 —</b> caractérisation génomique de ces traits par séquençage des accessions collectées.
+          <button class="lien-passeport" style="margin-top:8px;font-size:12px" onclick="montrer(8)">Voir la feuille de route →</button>
+        </div>
       </div>
       <div class="pp-bloc pp-large">
         <h3><span class="jeton-couche sat">Performance observée au champ</span></h3>
@@ -940,7 +1091,8 @@ function renderPasseport(){
           ${a.perf.map(([z,r,n]) => `<tr><td>${z}</td><td class="num">${nb(r)} kg/ha</td><td class="num">${n}</td>
             <td class="num" style="color:${r>=900?"var(--vert)":"var(--laterite)"}">${r>=900?"+":""}${Math.round((r-900)/9)} %</td></tr>`).join("")}
         </tbody></table>
-        <p style="font-size:12px;color:var(--encre-3);margin:10px 0 0">Traits caractérisés : ${traits.join(" · ")}. Statut de conservation : ${a.conserv}.</p>
+        <p style="font-size:12px;color:var(--encre-3);margin:10px 0 0">Statut de conservation : ${a.conserv}.</p>
+        ${MENTION_DEMO}
       </div>
     </div>
     <div class="pacte">
@@ -958,12 +1110,12 @@ function renderRegistre(){
   const fE = $("#f-espece").value, fC = $("#f-commune").value, fT = $("#f-trait").value;
   const lignes = ACCESSIONS.filter(a =>
     (!fE || a.espece === fE) && (!fC || a.commune === fC) &&
-    (!fT || a.marqueurs.some(m => m[1] === fT)));
+    (!fT || a.traits.includes(fT)));
   $("#corps-registre").innerHTML = lignes.length ? lignes.map(a => `
     <tr onclick="ouvrirPasseport('${a.id}')">
       <td class="code">${a.id}</td><td style="font-weight:600">${a.nom}</td>
-      <td><i>${a.latin}</i></td><td>${a.commune}</td><td class="mono">${a.cycle} j</td>
-      <td style="font-size:12px;color:var(--encre-2)">${a.marqueurs.map(m=>m[1]).join(" · ")}</td>
+      <td>${a.espece}</td><td>${a.commune}</td><td class="mono">${a.cycle} j</td>
+      <td style="font-size:12px;color:var(--encre-2)">${a.traits.join(" · ")}</td>
     </tr>`).join("")
     : `<tr><td colspan="6" style="padding:24px;text-align:center;color:var(--encre-3)">Aucune accession ne correspond à ces filtres. Élargissez la sélection.</td></tr>`;
 }
@@ -972,7 +1124,7 @@ function remplirFiltres(){
   const opts = (sel, vals) => vals.forEach(v => sel.insertAdjacentHTML("beforeend", `<option>${v}</option>`));
   opts($("#f-espece"), uniq(ACCESSIONS.map(a=>a.espece)));
   opts($("#f-commune"), uniq(ACCESSIONS.map(a=>a.commune)));
-  opts($("#f-trait"), uniq(ACCESSIONS.flatMap(a=>a.marqueurs.map(m=>m[1]))));
+  opts($("#f-trait"), uniq(ACCESSIONS.flatMap(a=>a.traits)));
   ["#f-espece","#f-commune","#f-trait"].forEach(q => $(q).addEventListener("change", renderRegistre));
 }
 
@@ -993,18 +1145,20 @@ const I18N = {
     nav5:"Coverage map", nav6:"Register an accession", nav7:"Open access",
     etape1:"Step 01 of 03", etape2:"Step 02 of 03", etape3:"Step 03 of 03",
     t1:"Which field is yours?", s1:"Pick a field in the Grand Baol. The system reads its conditions from the satellite layer before querying the seed bank.",
-    t2:"Varieties genetically suited to this field", s2:"Each score crosses the field's measured conditions with the accession's genomic markers. The full calculation is shown under every score.",
+    t2:"Varieties suited to this field", s2:"Each score crosses the field's measured conditions with the accession's agronomic characteristics. The full calculation is shown under every score. Crops are not substitutable: results are ranked within each species.",
     t4:"Accession registry", s4:"Every seed deposited by a cooperative, characterised, then made public. Click a row to open its passport.",
     t5:"Grand Baol collection network", s5:"The deployment network already exists: partner cooperatives feed the database and are its first users.",
     t6:"Register a seed in the bank", s6:"The form filled in the field by the cooperative officer. The seed stays the depositor's property: registering opens a right to follow it, not a transfer.",
     t7:"Open access, under conditions", s7:"Seed heritage is a commons. The database is open to consultation, framed in use, and closed to appropriation.",
-    th_nom:"Local name", th_espece:"Species", th_commune:"Commune", th_cycle:"Cycle", th_traits:"Characterised traits",
+    th_nom:"Local name", th_espece:"Species", th_commune:"Commune", th_cycle:"Cycle", th_traits:"Traits observed in the field",
+    nav8:"Roadmap", t8:"What exists today, what funding unlocks", s8:"Genomics is our stated trajectory, not a present-day claim. This screen sets out the line between the two.",
+    col_today:"Available today", col_phase2:"Phase 2 — what funding unlocks",
     st_coop:"Partner cooperatives", st_agri:"Farmers in the network", st_com:"Communes covered", st_acc:"Characterised accessions",
     note_rail:"Database hosted at the University of Touba. Satellite layer provided by Tolbi.",
     btn_depot:"Save the deposit and generate the reciprocity pact" },
   wo:{ tagline:"Xam-xamu jiwu ak mbey", grp_parcours:"Yoonu ndimbal", grp_banque:"Bànku jiwu yi",
     nav1:"Tànn tool bi", nav2:"Jiwu yi mel ak tool bi", nav3:"Kayitu jiwu bi", nav4:"Téereb jiwu yi",
-    nav5:"Karta Baol bi", nav6:"Yóbbu ab jiwu", nav7:"Ubbeeku ci ñépp",
+    nav5:"Karta Baol bi", nav6:"Yóbbu ab jiwu", nav7:"Ubbeeku ci ñépp", nav8:"Yoon wi ñuy jëm",
     t1:"Ban tool nga tànn?", t2:"Jiwu yi gën a mel ak sa tool",
     t5:"Mbootaay yi ci Baol bi", t7:"Ubbeeku, waaye ak sart" }
 };
@@ -1020,6 +1174,7 @@ function traduire(l){
 
 /* ---- init ---- */
 capterFR();
+$$("[data-mention]").forEach(e => e.innerHTML = MENTION_DEMO);
 renderCarte();
 panneauVide();
 remplirFiltres();
@@ -1037,9 +1192,9 @@ $("#sync").addEventListener("click", () => {
 
 document.addEventListener("keydown", e => {
   if (e.target.matches("input,textarea,select")) return;
-  if (e.key >= "1" && e.key <= "7") montrer(e.key);
+  if (e.key >= "1" && e.key <= "8") montrer(e.key);
   const cur = +($(".nav-item.on").dataset.ecran);
-  if (e.key === "ArrowRight" && cur < 7) montrer(cur+1);
+  if (e.key === "ArrowRight" && cur < 8) montrer(cur+1);
   if (e.key === "ArrowLeft"  && cur > 1) montrer(cur-1);
 });
 </script>
