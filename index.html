@@ -391,6 +391,13 @@ dl{margin:0}
 .note-route{margin:16px 0 0;font-size:12px;line-height:1.55;color:var(--encre-3);border-top:1px solid var(--trait);padding-top:12px}
 @media (max-width:900px){ .feuille{grid-template-columns:1fr} }
 
+/* ---------- avis de traduction ---------- */
+.avis-langue{
+  padding:9px 18px;background:var(--or-pale);border-bottom:1px solid var(--or);
+  font-size:12.5px;color:#6B4A04;line-height:1.5;
+}
+.avis-langue span{display:block;font-size:11.5px;color:#8A6A2A;margin-top:2px}
+
 /* ---------- responsive ---------- */
 @media (max-width:1020px){
   .fiche{grid-template-columns:104px 1fr;gap:16px}
@@ -443,6 +450,7 @@ dl{margin:0}
   </div>
 </header>
 
+<div id="avis-langue" hidden></div>
 <div class="corps">
   <nav class="rail" id="rail">
     <div class="titre-groupe eyebrow" data-i18n="grp_parcours">Parcours de recommandation</div>
@@ -503,9 +511,9 @@ dl{margin:0}
         <p data-i18n="s4">Chaque semence déposée par une coopérative, caractérisée puis rendue consultable. Cliquez une ligne pour ouvrir son passeport.</p>
       </div>
       <div class="filtres">
-        <select id="f-espece"><option value="">Toutes les espèces</option></select>
-        <select id="f-commune"><option value="">Toutes les communes</option></select>
-        <select id="f-trait"><option value="">Tous les traits observés</option></select>
+        <select id="f-espece"><option value="" data-i18n="f_esp">Toutes les espèces</option></select>
+        <select id="f-commune"><option value="" data-i18n="f_com">Toutes les communes</option></select>
+        <select id="f-trait"><option value="" data-i18n="f_tr">Tous les traits observés</option></select>
       </div>
       <div data-mention></div>
       <table class="registre"><thead><tr>
@@ -535,14 +543,14 @@ dl{margin:0}
         <p data-i18n="s6">Le formulaire rempli au champ par l'animateur de coopérative. La semence reste la propriété du déposant : le dépôt ouvre un droit de suivi, pas un transfert.</p>
       </div>
       <div class="carte form-depot">
-        <div class="champ"><label>Nom local de la semence</label><input value="Gerte Guedj Ndindy"></div>
-        <div class="champ"><label>Espèce</label><select><option>Arachide — Arachis hypogaea</option><option>Mil souna — Pennisetum glaucum</option><option>Niébé — Vigna unguiculata</option></select></div>
-        <div class="champ"><label>Village d'origine</label><input value="Keur Samba Kane"></div>
-        <div class="champ"><label>Commune</label><input value="Ndindy"></div>
-        <div class="champ"><label>Déposant</label><input value="Mbaye Sarr"></div>
-        <div class="champ"><label>Coopérative</label><input value="Jappoo Ndindy"></div>
-        <div class="champ large"><label>Observations du déposant (conduite, sol, comportement en année sèche)</label><textarea rows="3">Semée en début juillet sur sol dior. Tient en année courte, gousses bien remplies même sans pluie de fin de cycle.</textarea></div>
-        <div class="zone-photo">Photo de la semence et de la parcelle — prise depuis le téléphone, enregistrée hors ligne puis synchronisée</div>
+        <div class="champ"><label data-i18n="l_nom">Nom local de la semence</label><input value="Gerte Guedj Ndindy"></div>
+        <div class="champ"><label data-i18n="l_esp">Espèce</label><select data-i18n="l_esplist"><option>Arachide — Arachis hypogaea</option><option>Mil souna — Pennisetum glaucum</option><option>Niébé — Vigna unguiculata</option></select></div>
+        <div class="champ"><label data-i18n="l_vil">Village d'origine</label><input value="Keur Samba Kane"></div>
+        <div class="champ"><label data-i18n="l_com">Commune</label><input value="Ndindy"></div>
+        <div class="champ"><label data-i18n="l_dep">Déposant</label><input value="Mbaye Sarr"></div>
+        <div class="champ"><label data-i18n="l_coop">Coopérative</label><input value="Jappoo Ndindy"></div>
+        <div class="champ large"><label data-i18n="l_obs">Observations du déposant (conduite, sol, comportement en année sèche)</label><textarea rows="3" data-i18n="l_txt">Semée en début juillet sur sol dior. Tient en année courte, gousses bien remplies même sans pluie de fin de cycle.</textarea></div>
+        <div class="zone-photo" data-i18n="l_photo">Photo de la semence et de la parcelle — prise depuis le téléphone, enregistrée hors ligne puis synchronisée</div>
         <div class="champ large"><button class="cta" data-i18n="btn_depot">Enregistrer le dépôt et générer le pacte de réciprocité</button></div>
       </div>
     </section>
@@ -555,22 +563,22 @@ dl{margin:0}
       </div>
       <div class="acces">
         <div class="carte niveau">
-          <span class="badge public">Ouvert à tous</span>
-          <h3 style="margin-top:10px">Consultation publique</h3>
-          <p style="font-size:13px;color:var(--encre-2);margin:6px 0 0">Agriculteurs, coopératives, enseignants, journalistes.</p>
-          <ul><li>Registre des accessions et passeports</li><li>Traits agronomiques observés</li><li>Cartographie du réseau</li><li>Sans compte, sans frais</li></ul>
+          <span class="badge public" data-i18n="a1b">Ouvert à tous</span>
+          <h3 style="margin-top:10px" data-i18n="a1t">Consultation publique</h3>
+          <p style="font-size:13px;color:var(--encre-2);margin:6px 0 0" data-i18n="a1s">Agriculteurs, coopératives, enseignants, journalistes.</p>
+          <ul data-i18n="a1l"><li>Registre des accessions et passeports</li><li>Traits agronomiques observés</li><li>Cartographie du réseau</li><li>Sans compte, sans frais</li></ul>
         </div>
         <div class="carte niveau">
-          <span class="badge">Sur convention</span>
-          <h3 style="margin-top:10px">Recherche et sélection</h3>
-          <p style="font-size:13px;color:var(--encre-2);margin:6px 0 0">ISRA, universités, programmes de sélection variétale.</p>
-          <ul><li>Données génomiques brutes <b style="color:var(--or)">— phase 2</b></li><li>Jeux de performance au champ</li><li>Export et interfaçage machine</li><li>Convention signée avec l'Université de Touba</li></ul>
+          <span class="badge" data-i18n="a2b">Sur convention</span>
+          <h3 style="margin-top:10px" data-i18n="a2t">Recherche et sélection</h3>
+          <p style="font-size:13px;color:var(--encre-2);margin:6px 0 0" data-i18n="a2s">ISRA, universités, programmes de sélection variétale.</p>
+          <ul data-i18n="a2l"><li>Données génomiques brutes <b style="color:var(--or)">— phase 2</b></li><li>Jeux de performance au champ</li><li>Export et interfaçage machine</li><li>Convention signée avec l'Université de Touba</li></ul>
         </div>
         <div class="carte niveau">
-          <span class="badge restreint">Réservé au déposant</span>
-          <h3 style="margin-top:10px">Propriété et réciprocité</h3>
-          <p style="font-size:13px;color:var(--encre-2);margin:6px 0 0">Le déposant et sa communauté d'origine.</p>
-          <ul><li>Aucun dépôt de brevet sur une accession de la base</li><li>Traçabilité de tout usage tiers</li><li>Retour de valeur à la coopérative d'origine</li><li>Droit de retrait de l'accession</li></ul>
+          <span class="badge restreint" data-i18n="a3b">Réservé au déposant</span>
+          <h3 style="margin-top:10px" data-i18n="a3t">Propriété et réciprocité</h3>
+          <p style="font-size:13px;color:var(--encre-2);margin:6px 0 0" data-i18n="a3s">Le déposant et sa communauté d'origine.</p>
+          <ul data-i18n="a3l"><li>Aucun dépôt de brevet sur une accession de la base</li><li>Traçabilité de tout usage tiers</li><li>Retour de valeur à la coopérative d'origine</li><li>Droit de retrait de l'accession</li></ul>
         </div>
       </div>
     </section>
@@ -584,10 +592,10 @@ dl{margin:0}
       <div class="feuille">
         <div class="carte colonne-route existe">
           <div class="tete-route">
-            <span class="badge-route">En service</span>
+            <span class="badge-route" data-i18n="r_b1">En service</span>
             <h2 data-i18n="col_today">Ce qui existe aujourd'hui</h2>
           </div>
-          <ul>
+          <ul data-i18n="r_l1">
             <li>Le réseau de collecte et les coopératives partenaires</li>
             <li>Le protocole de dépôt et le pacte de réciprocité</li>
             <li>Le registre des accessions et les passeports</li>
@@ -598,15 +606,15 @@ dl{margin:0}
         </div>
         <div class="carte colonne-route phase2">
           <div class="tete-route">
-            <span class="badge-route or">Phase 2</span>
+            <span class="badge-route or" data-i18n="r_b2">Phase 2</span>
             <h2 data-i18n="col_phase2">Ce que le financement permet</h2>
           </div>
-          <ul>
+          <ul data-i18n="r_l2">
             <li>Le séquençage des accessions collectées</li>
             <li>La caractérisation génomique des traits</li>
             <li>L'enrichissement du moteur par les données génomiques</li>
           </ul>
-          <p class="note-route">Le socle technique visé : séquençage Oxford Nanopore, pipelines bio-informatiques, base en accès ouvert hébergée à l'Université de Touba.</p>
+          <p class="note-route" data-i18n="r_note">Le socle technique visé : séquençage Oxford Nanopore, pipelines bio-informatiques, base en accès ouvert hébergée à l'Université de Touba.</p>
         </div>
       </div>
     </section>
@@ -627,24 +635,28 @@ const PARCELLES = [
     x:330, y:150, sol:"dior", texture:"92 % sable, 5 % argile", zae:"Bassin arachidier Nord",
     pluvio:412, saison:94, stress:0.68, ph:5.8, mo:0.4, surface:1.8,
     historique:"Arachide (2025) · Arachide (2024) · Jachère (2023)",
+en:{ nom:"Keur Samba Kane field", texture:"92% sand, 5% clay", historique:"Groundnut (2025) · Groundnut (2024) · Fallow (2023)" },
     pressions:[{n:"Déficit hydrique terminal"},{n:"Rouille de l'arachide",c:["Arachide"]}],
     base:{ "Arachide":780, "Mil souna":620, "Mil sanio":470, "Niébé":410 } },
   { id:"P-027", nom:"Champ de Ngoye-Escale", commune:"Ngoye", dept:"Bambey",
     x:155, y:225, sol:"deck-dior", texture:"68 % sable, 21 % argile", zae:"Bassin arachidier Centre",
     pluvio:528, saison:108, stress:0.34, ph:6.3, mo:0.9, surface:2.4,
     historique:"Mil souna (2025) · Niébé (2024) · Arachide (2023)",
+en:{ nom:"Ngoye-Escale field", texture:"68% sand, 21% clay", historique:"Souna millet (2025) · Cowpea (2024) · Groundnut (2023)" },
     pressions:[{n:"Mildiou du mil",c:["Mil"]},{n:"Striga",c:["Mil","Niébé"]}],
     base:{ "Arachide":950, "Mil souna":810, "Mil sanio":760, "Niébé":520 } },
   { id:"P-008", nom:"Bas-fond de Baba Garage", commune:"Baba Garage", dept:"Bambey",
     x:125, y:295, sol:"deck", texture:"41 % sable, 38 % argile", zae:"Bassin arachidier Centre",
     pluvio:561, saison:112, stress:0.21, ph:6.8, mo:1.4, surface:1.2,
     historique:"Sorgho (2025) · Maraîchage de contre-saison (2024)",
+en:{ nom:"Baba Garage lowland", texture:"41% sand, 38% clay", historique:"Sorghum (2025) · Off-season vegetables (2024)" },
     pressions:[{n:"Engorgement temporaire"},{n:"Mildiou du mil",c:["Mil"]}],
     base:{ "Arachide":880, "Mil souna":940, "Mil sanio":1020, "Niébé":560 } },
   { id:"P-031", nom:"Champ de Taïf-Nord", commune:"Taïf", dept:"Mbacké",
     x:600, y:215, sol:"dior dégradé", texture:"95 % sable, 3 % argile", zae:"Bassin arachidier Nord",
     pluvio:386, saison:82, stress:0.79, ph:5.4, mo:0.3, surface:3.1,
     historique:"Arachide en continu depuis 2021, sans restitution organique",
+en:{ nom:"Taïf-Nord field", texture:"95% sand, 3% clay", historique:"Continuous groundnut since 2021, with no organic restitution" },
     pressions:[{n:"Déficit hydrique terminal"},{n:"Salinité légère"},{n:"Striga",c:["Mil","Niébé"]}],
     base:{ "Arachide":640, "Mil souna":520, "Mil sanio":390, "Niébé":350 } }
 ];
@@ -658,6 +670,7 @@ const ACCESSIONS = [
     atout:"Sélectionnée par les producteurs de Ndindy pour tenir les années courtes : les gousses continuent de se remplir quand les pluies s'arrêtent tôt.",
     limite:"Elle plafonne en année pluvieuse — un excédent d'eau ne se traduit pas chez elle par un gain de gousses.",
     perf:[["Bassin arachidier Nord",1340,17],["Bassin arachidier Centre",1180,9],["Bassin arachidier Sud",860,4]],
+    en:{ atout:"Selected by Ndindy growers to survive short seasons: the pods keep filling after the rains stop.", limite:"It plateaus in a wet year — surplus water does not translate into extra pods.", traits:["Pod filling maintained through the dry end of season", "Little affected by rust", "Suited to sandy dior soils"], conserv:"Stored at −18 °C · 3,200 g · regeneration 2028", depot:"14 March 2026" },
     conserv:"Conservée à −18 °C · 3 200 g · régénération 2028" },
   { id:"BSN-A-002", nom:"Gerte Baol Rouge", culture:"Arachide", espece:"Arachide", latin:"Arachis hypogaea",
     village:"Ngambe", commune:"Lambaye", coop:"And Liggéey Lambaye", deposant:"Astou Faye",
@@ -667,6 +680,7 @@ const ACCESSIONS = [
     atout:"Port érigé et remplissage régulier sur sols lourds : c'est l'accession qui donne le meilleur rendement au décorticage dans tout le réseau.",
     limite:"Elle décroche nettement dès que la pluie utile descend sous 450 mm.",
     perf:[["Bassin arachidier Nord",980,6],["Bassin arachidier Centre",1520,15],["Bassin arachidier Sud",1310,7]],
+    en:{ atout:"Upright habit and steady filling on heavy soils: this is the accession with the best shelling yield in the whole network.", limite:"It drops off sharply once effective rainfall falls below 450 mm.", traits:["Upright habit, mechanised harvest possible", "High shelling yield", "Little affected by rust"], conserv:"Stored at −18 °C · 2,750 g · regeneration 2029", depot:"2 April 2026" },
     conserv:"Conservée à −18 °C · 2 750 g · régénération 2029" },
   { id:"BSN-A-003", nom:"Ngalag Sud", culture:"Arachide", espece:"Arachide", latin:"Arachis hypogaea",
     village:"Ngoundiane", commune:"Réfane", coop:"Bokk Jom Réfane", deposant:"Ibrahima Ndiaye",
@@ -676,6 +690,7 @@ const ACCESSIONS = [
     atout:"Variété tardive à fort potentiel, la seule du réseau qui supporte l'engorgement temporaire des bas-fonds argileux.",
     limite:"Exigeante en eau comme en durée de saison : hors bas-fond, elle n'arrive pas au bout de son cycle.",
     perf:[["Bassin arachidier Nord",720,4],["Bassin arachidier Centre",1410,9],["Bassin arachidier Sud",1680,6]],
+    en:{ atout:"A late, high-potential variety — the only one in the network that withstands the temporary waterlogging of clay lowlands.", limite:"Demanding in both water and season length: outside lowlands it never completes its cycle.", traits:["High potential in lowlands", "Withstands temporary waterlogging", "High oil content"], conserv:"Stored at −18 °C · 1,900 g · regeneration 2028", depot:"22 February 2026" },
     conserv:"Conservée à −18 °C · 1 900 g · régénération 2028" },
   { id:"BSN-A-004", nom:"Gerte Taïf", culture:"Arachide", espece:"Arachide", latin:"Arachis hypogaea",
     village:"Darou Marnane", commune:"Taïf", coop:"Jokkalanté Taïf", deposant:"Sokhna Mbacké",
@@ -685,6 +700,7 @@ const ACCESSIONS = [
     atout:"La plus rustique du réseau : elle produit encore sur les sols épuisés et légèrement salés de Mbacké, là où les autres arachides avortent.",
     limite:"Petites gousses et potentiel modeste — c'est une accession de sécurité alimentaire, pas de rendement.",
     perf:[["Bassin arachidier Nord",1120,13],["Bassin arachidier Centre",940,6],["Bassin arachidier Sud",610,3]],
+    en:{ atout:"The hardiest in the network: it still produces on the exhausted, mildly saline soils of Mbacké, where other groundnuts fail.", limite:"Small pods and modest potential — a food-security accession, not a yield accession.", traits:["Produces on degraded soils", "Withstands mild salinity", "Very short cycle, 85 days"], conserv:"Stored at −18 °C · 2,100 g · regeneration 2029", depot:"9 March 2026" },
     conserv:"Conservée à −18 °C · 2 100 g · régénération 2029" },
   { id:"BSN-M-005", nom:"Souna Ndindy", culture:"Mil", espece:"Mil souna", latin:"Pennisetum glaucum",
     village:"Keur Ngalgou", commune:"Ndindy", coop:"Jappoo Ndindy", deposant:"Fatou Ka",
@@ -694,6 +710,7 @@ const ACCESSIONS = [
     atout:"Mil extra-hâtif : il boucle son cycle en 75 jours et échappe à la sécheresse de fin d'hivernage au lieu de la subir.",
     limite:"Panicules courtes : sur une saison longue, il laisse du potentiel inexploité au champ.",
     perf:[["Bassin arachidier Nord",1080,22],["Bassin arachidier Centre",1240,13],["Bassin arachidier Sud",1150,6]],
+    en:{ atout:"An extra-early millet: it completes its cycle in 75 days and escapes the end-of-season drought instead of enduring it.", limite:"Short panicles: on a long season it leaves potential unused in the field.", traits:["Extra-early cycle, 75 days", "Heading before the rains stop", "Suited to sandy dior soils"], conserv:"Stored at −18 °C · 4,400 g · regeneration 2027", depot:"14 March 2026" },
     conserv:"Conservée à −18 °C · 4 400 g · régénération 2027" },
   { id:"BSN-M-006", nom:"Sanio Baba Garage", culture:"Mil", espece:"Mil sanio", latin:"Pennisetum glaucum",
     village:"Ndoungoulou", commune:"Baba Garage", coop:"Suxali Baol", deposant:"Modou Diouf",
@@ -703,6 +720,7 @@ const ACCESSIONS = [
     atout:"Mil de bas-fond semé tôt et récolté tard, avec un tallage qui lui fait occuper tout l'espace disponible sur sol lourd.",
     limite:"Son cycle long le rend inutilisable partout où la saison des pluies se referme avant 110 jours.",
     perf:[["Bassin arachidier Nord",640,5],["Bassin arachidier Centre",1690,14],["Bassin arachidier Sud",1810,5]],
+    en:{ atout:"A lowland millet, sown early and harvested late, with a tillering habit that lets it fill all available space on heavy soil.", limite:"Its long cycle makes it unusable anywhere the rainy season closes before 110 days.", traits:["Long cycle, timed to the end of the rains", "High tillering", "Holds up on clay lowlands"], conserv:"Stored at −18 °C · 3,050 g · regeneration 2028", depot:"28 March 2026" },
     conserv:"Conservée à −18 °C · 3 050 g · régénération 2028" },
   { id:"BSN-M-007", nom:"Souna Ngoye", culture:"Mil", espece:"Mil souna", latin:"Pennisetum glaucum",
     village:"Ngoye-Escale", commune:"Ngoye", coop:"Ndimbalanté Ngoye", deposant:"Aminata Gueye",
@@ -712,6 +730,7 @@ const ACCESSIONS = [
     atout:"Le seul mil du réseau qui reste sain là où le mildiou s'installe : les parcelles suivies à Ngoye ne montrent presque pas de pieds atteints.",
     limite:"Sensible au manque d'eau de fin de cycle si les pluies s'arrêtent avant la mi-octobre.",
     perf:[["Bassin arachidier Nord",890,8],["Bassin arachidier Centre",1470,17],["Bassin arachidier Sud",1320,6]],
+    en:{ atout:"The only millet in the network that stays clean where downy mildew sets in: monitored plots at Ngoye show almost no affected stands.", limite:"Sensitive to late-cycle water shortage if the rains stop before mid-October.", traits:["Stays clean in mildew-infested plots", "Uniform heading", "Suited to deck-dior soils"], conserv:"Stored at −18 °C · 3,600 g · regeneration 2028", depot:"5 April 2026" },
     conserv:"Conservée à −18 °C · 3 600 g · régénération 2028" },
   { id:"BSN-N-008", nom:"Niébé Yacine Baol", culture:"Niébé", espece:"Niébé", latin:"Vigna unguiculata",
     village:"Keur Baka", commune:"Dinguiraye", coop:"Jubbanti Dinguiraye", deposant:"Ndèye Sow",
@@ -721,6 +740,7 @@ const ACCESSIONS = [
     atout:"Niébé extra-hâtif qui n'entretient pas le Striga : premier récolté du réseau, il couvre la période de soudure alimentaire.",
     limite:"Fanes peu abondantes — peu d'intérêt pour l'alimentation du bétail en fin de campagne.",
     perf:[["Bassin arachidier Nord",720,14],["Bassin arachidier Centre",810,10],["Bassin arachidier Sud",690,3]],
+    en:{ atout:"An extra-early cowpea that does not sustain Striga: first harvested in the network, it covers the hunger gap.", limite:"Sparse haulms — little value as livestock feed at the end of the campaign.", traits:["No Striga attack observed", "Extra-early cycle, 65 days", "Foliage maintained through dry spells"], conserv:"Stored at −18 °C · 1,850 g · regeneration 2027", depot:"18 March 2026" },
     conserv:"Conservée à −18 °C · 1 850 g · régénération 2027" },
   { id:"BSN-N-009", nom:"Niébé Baye Ngagné", culture:"Niébé", espece:"Niébé", latin:"Vigna unguiculata",
     village:"Touba Kaël", commune:"Kaël", coop:"Fippu Kaël", deposant:"Cheikh Diagne",
@@ -730,6 +750,7 @@ const ACCESSIONS = [
     atout:"Double usage grain et fane, très demandé par les éleveurs du Baol, et peu attaqué par les thrips au moment de la floraison.",
     limite:"Suivi sur 18 parcelles seulement : la recommandation demande à être confirmée par une campagne de plus.",
     perf:[["Bassin arachidier Nord",610,5],["Bassin arachidier Centre",880,10],["Bassin arachidier Sud",840,3]],
+    en:{ atout:"Dual purpose, grain and haulm, in high demand among Baol herders, and little affected by thrips at flowering.", limite:"Monitored on 18 plots only: the recommendation needs one more campaign to be confirmed.", traits:["Dual purpose, grain and haulm", "No Striga attack observed", "Little affected by thrips"], conserv:"Stored at −18 °C · 1,400 g · regeneration 2029", depot:"30 March 2026" },
     conserv:"Conservée à −18 °C · 1 400 g · régénération 2029" },
   { id:"BSN-N-010", nom:"Niébé Mbourou", culture:"Niébé", espece:"Niébé", latin:"Vigna unguiculata",
     village:"Keur Ndiaye Lô", commune:"Ndoulo", coop:"Takku Ligeey Ndoulo", deposant:"Yacine Ba",
@@ -739,6 +760,7 @@ const ACCESSIONS = [
     atout:"Sa nodulation abondante laisse le sol plus riche en azote pour la culture suivante : c'est l'accession de rotation derrière l'arachide.",
     limite:"Sensible au Striga — à écarter des parcelles déjà infestées.",
     perf:[["Bassin arachidier Nord",660,9],["Bassin arachidier Centre",790,11],["Bassin arachidier Sud",750,3]],
+    en:{ atout:"Its abundant nodulation leaves the soil richer in nitrogen for the following crop: this is the rotation accession after groundnut.", limite:"Susceptible to Striga — to be kept off already infested plots.", traits:["Abundant nodulation, soil enriched in nitrogen", "Foliage maintained through dry spells", "Performs well in rotation after groundnut"], conserv:"Stored at −18 °C · 2,300 g · regeneration 2028", depot:"11 April 2026" },
     conserv:"Conservée à −18 °C · 2 300 g · régénération 2028" }
 ];
 
@@ -746,9 +768,32 @@ const ACCESSIONS = [
    Pour la retirer le jour de l'intégration FERCAB : vider cette chaîne. */
 const MENTION_DEMO = `<div class="mention-demo">Jeu de données de démonstration — intégration des données FERCAB en cours</div>`;
 
+
+/* ---- glossaire agronomique FR → EN (termes partagés par tous les enregistrements) ---- */
+const TERMES = {
+  "dior":"dior (sandy)", "dior dégradé":"degraded dior", "deck-dior":"deck-dior (sandy loam)", "deck":"deck (clay)",
+  "Arachide":"Groundnut", "Mil":"Millet", "Niébé":"Cowpea",
+  "Mil souna":"Souna millet", "Mil sanio":"Sanio millet",
+  "Bassin arachidier Nord":"Northern Groundnut Basin",
+  "Bassin arachidier Centre":"Central Groundnut Basin",
+  "Bassin arachidier Sud":"Southern Groundnut Basin",
+  "Déficit hydrique terminal":"Terminal water deficit",
+  "Rouille de l'arachide":"Groundnut rust",
+  "Mildiou du mil":"Millet downy mildew",
+  "Striga":"Striga",
+  "Salinité légère":"Mild salinity",
+  "Engorgement temporaire":"Temporary waterlogging",
+  "élevée":"high", "modérée":"moderate", "indicative":"indicative"
+};
+const tr  = x => (langue === "en" && TERMES[x]) ? TERMES[x] : x;
+const loc = (o, champ) => (langue === "en" && o.en && o.en[champ] !== undefined) ? o.en[champ] : o[champ];
+const dec = v => langue === "en" ? String(v) : String(v).replace(".", ",");
+
 /* ---- moteur d'appariement (simulé, mais entièrement calculé) ---- */
 const POIDS = { hydrique:0.35, sol:0.25, biotique:0.20, cycle:0.20 };
 const LIB_CRIT = { hydrique:"Bilan hydrique", sol:"Adaptation pédologique", biotique:"Pressions du champ", cycle:"Cycle / saison utile" };
+const LIB_CRIT_EN = { hydrique:"Water balance", sol:"Soil suitability", biotique:"Field pressures", cycle:"Cycle vs season" };
+const crit = k => langue === "en" ? LIB_CRIT_EN[k] : LIB_CRIT[k];
 const RETENTION = { "dior":0.74, "dior dégradé":0.68, "deck-dior":0.86, "deck":0.95 };
 const AFFINITE = {
   "dior":{"dior":96,"dior dégradé":80,"deck-dior":66,"deck":30},
@@ -788,25 +833,39 @@ function calcul(parcelle, acc){
   return { score, sub, gain, base, attendu, conf, pluieEff, deficit, couvertes, pertinentes, ecart };
 }
 
-/* ---- justification agronomique : propre à chaque accession ---- */
+/* ---- justification agronomique : propre à chaque accession, en deux langues ---- */
 function justification(parcelle, acc, r){
-  const v = ACCESSIONS.indexOf(acc) % 3;          // variante de formulation
-  const ph = [acc.atout];
+  const v  = ACCESSIONS.indexOf(acc) % 3;
+  const en = langue === "en";
+  const ph = [loc(acc, "atout")];
+  const listeC = r.couvertes.map(tr);
 
   if (r.deficit > 0 && acc.tol >= 0.7){
-    ph.push([
+    ph.push(en ? [
+      `On this field, ${parcelle.pluvio} mm of rain and an estimated ${r.deficit} mm shortfall: precisely the situation this accession comes through without breaking down.`,
+      `The ${r.deficit} mm shortfall calculated here stays within the range where the accession's behaviour is documented.`,
+      `This plot is ${r.deficit} mm short over the season — the accession's hardiness is the decisive argument here.`
+    ][v] : [
       `Sur ce champ, ${parcelle.pluvio} mm de pluie et un déficit estimé à ${r.deficit} mm : exactement la situation que cette accession traverse sans décrocher.`,
       `Le déficit de ${r.deficit} mm calculé ici reste dans la plage où le comportement de l'accession est documenté.`,
       `Il manque ${r.deficit} mm sur la saison de cette parcelle — la rusticité de l'accession est ici l'argument décisif.`
     ][v]);
   } else if (r.deficit > 50 && acc.tol < 0.65){
-    ph.push([
+    ph.push(en ? [
+      `But this field only supplies ${r.pluieEff} mm of effective rainfall against a ${acc.besoin} mm requirement: ${r.deficit} mm are missing.`,
+      `This field denies it ${r.deficit} mm of its ${acc.besoin} mm requirement.`,
+      `With only ${r.pluieEff} mm of effective rainfall, the plot stays ${r.deficit} mm below its requirement.`
+    ][v] : [
       `Or ce champ n'apporte que ${r.pluieEff} mm de pluie efficace pour un besoin de ${acc.besoin} mm : ${r.deficit} mm manquent à l'appel.`,
       `Ce champ lui refuse ${r.deficit} mm sur son besoin de ${acc.besoin} mm.`,
       `Avec ${r.pluieEff} mm de pluie efficace seulement, la parcelle reste ${r.deficit} mm sous son besoin.`
     ][v]);
   } else if (r.deficit <= 0){
-    ph.push([
+    ph.push(en ? [
+      `The plot's ${r.pluieEff} mm of effective rainfall cover its full requirement (${acc.besoin} mm).`,
+      `The accession's water requirement (${acc.besoin} mm) is fully covered by the field's ${r.pluieEff} mm of effective rainfall.`,
+      `On water, the plot is comfortable: ${r.pluieEff} mm of effective rainfall for ${acc.besoin} mm required.`
+    ][v] : [
       `Les ${r.pluieEff} mm de pluie efficace de la parcelle couvrent la totalité de son besoin (${acc.besoin} mm).`,
       `Le besoin en eau de l'accession (${acc.besoin} mm) est intégralement couvert par les ${r.pluieEff} mm de pluie efficace du champ.`,
       `Côté eau, la parcelle est confortable : ${r.pluieEff} mm de pluie efficace pour ${acc.besoin} mm nécessaires.`
@@ -814,30 +873,48 @@ function justification(parcelle, acc, r){
   }
 
   if (r.couvertes.length){
-    ph.push([
-      `Tolérance documentée face aux contraintes du champ : ${r.couvertes.join(", ").toLowerCase()}.`,
-      `Les contraintes relevées ici — ${r.couvertes.join(", ").toLowerCase()} — font partie de celles que cette accession encaisse.`,
-      `Le comportement face à ${r.couvertes.join(" et ").toLowerCase()} est documenté sur les parcelles de suivi.`
+    ph.push(en ? [
+      `Documented tolerance to the field's constraints: ${listeC.join(", ").toLowerCase()}.`,
+      `The constraints recorded here — ${listeC.join(", ").toLowerCase()} — are among those this accession absorbs.`,
+      `Its behaviour under ${listeC.join(" and ").toLowerCase()} is documented on the monitored plots.`
+    ][v] : [
+      `Tolérance documentée face aux contraintes du champ : ${listeC.join(", ").toLowerCase()}.`,
+      `Les contraintes relevées ici — ${listeC.join(", ").toLowerCase()} — font partie de celles que cette accession encaisse.`,
+      `Le comportement face à ${listeC.join(" et ").toLowerCase()} est documenté sur les parcelles de suivi.`
     ][v]);
   } else if (r.sub.sol >= 90){
-    ph.push([
+    ph.push(en ? [
+      `Proven on ${tr(parcelle.sol)} soils, exactly the field's profile.`,
+      `The plot's ${tr(parcelle.sol)} soil matches the accession's home terroir.`,
+      `Soil profile identical to its reference plots: ${tr(parcelle.sol)}.`
+    ][v] : [
       `Accession éprouvée sur sols ${parcelle.sol}, exactement le profil du champ.`,
       `Le sol ${parcelle.sol} de la parcelle correspond au terroir d'origine de l'accession.`,
-      `Profil pédologique identique à celui de ses parcelles de référence : sol ${parcelle.sol}.`
+      `Profil pédologique identique aux parcelles de référence : sol ${parcelle.sol}.`
     ][v]);
   } else if (r.sub.sol < 45){
-    ph.push(`Accession conduite sur sols ${acc.sols.join(" et ")}, éloignés du profil ${parcelle.sol} de ce champ.`);
+    ph.push(en
+      ? `Grown on ${acc.sols.map(tr).join(" and ")} soils, far from this field's ${tr(parcelle.sol)} profile.`
+      : `Accession conduite sur sols ${acc.sols.join(" et ")}, éloignés du profil ${parcelle.sol} de ce champ.`);
   } else if (r.ecart <= -5){
-    ph.push(`Son cycle de ${acc.cycle} j se referme ${Math.abs(r.ecart)} jours avant la fin de la saison utile.`);
+    ph.push(en
+      ? `Its ${acc.cycle}-day cycle closes ${Math.abs(r.ecart)} days before the end of the usable season.`
+      : `Son cycle de ${acc.cycle} j se referme ${Math.abs(r.ecart)} jours avant la fin de la saison utile.`);
   }
 
-  let reserve = acc.limite;
+  let reserve = loc(acc, "limite");
   if (r.ecart > 0)
-    reserve += ` Ici, ${r.ecart} jours de découvert entre son cycle (${acc.cycle} j) et la saison utile de la parcelle (${parcelle.saison} j).`;
+    reserve += en
+      ? ` Here, ${r.ecart} days of exposure between its cycle (${acc.cycle} days) and the plot's usable season (${parcelle.saison} days).`
+      : ` Ici, ${r.ecart} jours de découvert entre son cycle (${acc.cycle} j) et la saison utile de la parcelle (${parcelle.saison} j).`;
   else if (r.sub.sol < 45)
-    reserve += ` Aucune observation sur sol ${parcelle.sol} : recommandation à confirmer par un essai.`;
+    reserve += en
+      ? ` No observation on ${tr(parcelle.sol)} soil: recommendation to be confirmed by a trial.`
+      : ` Aucune observation sur sol ${parcelle.sol} : recommandation à confirmer par un essai.`;
   else if (r.sub.biotique <= 40 && r.pertinentes.length)
-    reserve += ` Aucune tolérance documentée face aux contraintes relevées ici : ${r.pertinentes.join(", ").toLowerCase()}.`;
+    reserve += en
+      ? ` No documented tolerance to the constraints recorded here: ${r.pertinentes.map(tr).join(", ").toLowerCase()}.`
+      : ` Aucune tolérance documentée face aux contraintes relevées ici : ${r.pertinentes.join(", ").toLowerCase()}.`;
 
   return { texte: ph.slice(0,3).join(" "), reserve };
 }
@@ -894,11 +971,103 @@ function svgCarte(mode){
 }
 
 /* ---- état ---- */
-let parcelleActive = null, accessionActive = null, langue = "fr";
+let parcelleActive = null, accessionActive = null, langue = "fr", horsLigne = false;
 
 const $  = (q,r=document) => r.querySelector(q);
 const $$ = (q,r=document) => Array.from(r.querySelectorAll(q));
-const nb = n => n.toLocaleString("fr-FR");
+const nb = n => n.toLocaleString(langue === "en" ? "en-US" : "fr-FR");
+
+/* ---- table des libellés d'interface (le français est la référence) ---- */
+const UI = {
+ fr:{
+  legPar:"Parcelle de démonstration", legCom:"Commune du réseau", legAide:"Cliquez une parcelle pour lire ses conditions",
+  legCoop:"Coopérative partenaire (40)", legComC:"Commune couverte (33)",
+  videT:"Aucune parcelle sélectionnée",
+  videP:"Désignez un champ sur la carte. Ses conditions sont lues dans la couche satellitaire, puis transmises au moteur d'appariement agronomique.",
+  c1:"Couche 1 · satellitaire", c2:"Couche 2 · appariement variétal", cSat:"Couche satellitaire · Tolbi",
+  dept:"département de", ha:"ha", zae:"Zone agro-écologique", sol:"Type de sol", texture:"Texture",
+  phmo:"pH · matière organique", pluvio:"Pluviométrie cumulée 2025", pluieEff:"Pluie efficace estimée",
+  saison:"Saison culturale utile", jours:"jours", stress:"Indice de stress hydrique",
+  pressions:"Pressions dominantes relevées", histo:"Historique cultural",
+  cta:"Rechercher les variétés adaptées →",
+  score:"score", conf:"conf.",
+  bSol:"sol", bPluvio:"pluviométrie", bSaison:"saison", bStress:"stress", bChanger:"Changer de parcelle",
+  gAcc:"accession", gAccs:"accessions", gBanque:"de la banque · rendement de référence sur cette parcelle",
+  reco:"Recommandation", rang:"Rang",
+  banque:"Banque de semences", cycle:"cycle", justif:"Justification agronomique", reserve:"Réserve —",
+  depose:"Accession déposée par", commDe:"commune de", coop:"coopérative",
+  rdt:"Rendement attendu", contre:"kg/ha contre", pratique:"kg/ha en pratique actuelle",
+  nonReco:" — non recommandée sur cette parcelle",
+  decomp:"Décomposition du score", versPasseport:"Passeport de la variété →",
+  methode:"<b>Comment le score est calculé.</b> Aucun score n'est saisi à la main : chacun est recalculé à l'affichage à partir des conditions de la parcelle et des attributs de l'accession.",
+  formule:"score = 0,35 · bilan hydrique + 0,25 · adaptation pédologique + 0,20 · pressions du champ + 0,20 · concordance de cycle",
+  anneaux:"L'anneau extérieur (or) porte le score d'appariement ; l'anneau intérieur (bleu) porte le niveau de confiance, dérivé du nombre de parcelles où l'accession a été observée.",
+  maquette:"Maquette de démonstration : les données satellitaires sont simulées et le jeu de données est un échantillon maîtrisé. Les valeurs affichées sont cohérentes entre elles et recalculées à chaque affichage.",
+  bsn:"Banque de Semences Numérique", cycleT:"Cycle",
+  ppOrigine:"Origine de l'accession", village:"Village d'origine", commune:"Commune", deposant:"Déposant",
+  coopL:"Coopérative", dateDepot:"Date de dépôt", suivies:"Parcelles suivies",
+  ppTraits:"Traits observés au champ",
+  phase2:"<b>Phase 2 —</b> caractérisation génomique de ces traits par séquençage des accessions collectées.",
+  versRoute:"Voir la feuille de route →",
+  ppPerf:"Performance observée au champ", thZone:"Zone agro-écologique", thRdt:"Rendement moyen",
+  thObs:"Parcelles observées", thEcart:"Écart au témoin local", conservL:"Statut de conservation",
+  pacteT:"Pacte de réciprocité.",
+  pacte:(a)=>`Cette semence demeure la propriété de ${a.deposant} et de la communauté de ${a.village}. Son inscription dans la base ouvre un droit de consultation, jamais un droit d'appropriation : aucun brevet ne peut être déposé sur cette accession, tout usage par un tiers est tracé et notifié à la coopérative ${a.coop}, et le déposant conserve le droit de retirer l'accession de la base.`,
+  retour:"← Retour aux recommandations", heberge:"Base hébergée à l'Université de Touba",
+  vide:"Aucune accession ne correspond à ces filtres. Élargissez la sélection.",
+  mention:"Jeu de données de démonstration — intégration des données FERCAB en cours",
+  syncOn:"En ligne · synchronisé", syncOff:"Hors ligne · 3 relevés en attente"
+ },
+ en:{
+  legPar:"Demonstration plot", legCom:"Network commune", legAide:"Click a plot to read its conditions",
+  legCoop:"Partner cooperative (40)", legComC:"Commune covered (33)",
+  videT:"No plot selected",
+  videP:"Pick a field on the map. Its conditions are read from the satellite layer, then passed to the agronomic matching engine.",
+  c1:"Layer 1 · satellite", c2:"Layer 2 · variety matching", cSat:"Satellite layer · Tolbi",
+  dept:"department of", ha:"ha", zae:"Agro-ecological zone", sol:"Soil type", texture:"Texture",
+  phmo:"pH · organic matter", pluvio:"Cumulative rainfall 2025", pluieEff:"Estimated effective rainfall",
+  saison:"Usable growing season", jours:"days", stress:"Water stress index",
+  pressions:"Dominant constraints recorded", histo:"Cropping history",
+  cta:"Find the suited varieties →",
+  score:"score", conf:"conf.",
+  bSol:"soil", bPluvio:"rainfall", bSaison:"season", bStress:"stress", bChanger:"Change plot",
+  gAcc:"accession", gAccs:"accessions", gBanque:"from the seed bank · baseline yield on this plot",
+  reco:"Recommended", rang:"Rank",
+  banque:"Seed bank", cycle:"cycle", justif:"Agronomic rationale", reserve:"Caveat —",
+  depose:"Accession deposited by", commDe:"commune of", coop:"cooperative",
+  rdt:"Expected yield", contre:"kg/ha against", pratique:"kg/ha under current practice",
+  nonReco:" — not recommended on this plot",
+  decomp:"Score breakdown", versPasseport:"Variety passport →",
+  methode:"<b>How the score is computed.</b> No score is entered by hand: each one is recomputed on display from the plot's conditions and the accession's attributes.",
+  formule:"score = 0.35 · water balance + 0.25 · soil suitability + 0.20 · field pressures + 0.20 · cycle match",
+  anneaux:"The outer ring (gold) carries the matching score; the inner ring (blue) carries the confidence level, derived from the number of plots on which the accession has been observed.",
+  maquette:"Demonstration prototype: satellite data is simulated and the dataset is a controlled sample. Displayed values are mutually consistent and recomputed on every display.",
+  bsn:"Digital Seed Bank", cycleT:"Cycle",
+  ppOrigine:"Accession origin", village:"Home village", commune:"Commune", deposant:"Depositor",
+  coopL:"Cooperative", dateDepot:"Deposit date", suivies:"Plots monitored",
+  ppTraits:"Traits observed in the field",
+  phase2:"<b>Phase 2 —</b> genomic characterisation of these traits through sequencing of the collected accessions.",
+  versRoute:"See the roadmap →",
+  ppPerf:"Performance observed in the field", thZone:"Agro-ecological zone", thRdt:"Average yield",
+  thObs:"Plots observed", thEcart:"Gap to local check", conservL:"Conservation status",
+  pacteT:"Reciprocity pact.",
+  pacte:(a)=>`This seed remains the property of ${a.deposant} and of the community of ${a.village}. Its entry in the database opens a right of consultation, never a right of appropriation: no patent may be filed on this accession, any third-party use is traced and notified to the ${a.coop} cooperative, and the depositor keeps the right to withdraw the accession from the database.`,
+  retour:"← Back to recommendations", heberge:"Database hosted at the University of Touba",
+  vide:"No accession matches these filters. Widen the selection.",
+  mention:"Demonstration dataset — FERCAB data integration under way",
+  syncOn:"Online · synchronised", syncOff:"Offline · 3 records pending"
+ },
+ wo:{
+  legAide:"Bësal ab tool ngir xam mbir yi ci biir",
+  videT:"Amul tool bu ñu tànn",
+  bChanger:"Soppi tool bi", cycle:"jamono", reco:"Li ñu digal", rang:"Palaas",
+  score:"tegtal", syncOn:"Ci kaw internet · dëppoo na", syncOff:"Amul internet · 3 mbind ñu ngi xaar"
+ }
+};
+const u = k => (UI[langue] && UI[langue][k] !== undefined) ? UI[langue][k] : UI.fr[k];
+
+/* Mention de démonstration — un seul point de retrait (voir MENTION_DEMO plus haut). */
+function mention(){ return MENTION_DEMO ? `<div class="mention-demo">${u("mention")}</div>` : ""; }
 
 /* ---- écran 1 ---- */
 function renderCarte(){
@@ -910,21 +1079,21 @@ function renderCarte(){
     g.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); act(); }});
   });
   $("#carte-selection").insertAdjacentHTML("beforeend", `<div class="legende-carte">
-    <span><i style="background:#FBF7EE;border:2px solid #12657F"></i>Parcelle de démonstration</span>
-    <span><i style="background:#8C7B54;opacity:.6"></i>Commune du réseau</span>
-    <span style="color:var(--encre-3)">Cliquez une parcelle pour lire ses conditions</span></div>`);
+    <span><i style="background:#FBF7EE;border:2px solid #12657F"></i>${u("legPar")}</span>
+    <span><i style="background:#8C7B54;opacity:.6"></i>${u("legCom")}</span>
+    <span style="color:var(--encre-3)">${u("legAide")}</span></div>`);
   $("#carte-couverture").insertAdjacentHTML("beforeend", `<div class="legende-carte">
-    <span><i style="background:#D9950C"></i>Coopérative partenaire (40)</span>
-    <span><i style="background:#8C7B54;opacity:.6"></i>Commune couverte (33)</span></div>`);
+    <span><i style="background:#D9950C"></i>${u("legCoop")}</span>
+    <span><i style="background:#8C7B54;opacity:.6"></i>${u("legComC")}</span></div>`);
 }
 
 function panneauVide(){
   $("#panneau-parcelle").innerHTML = `<div class="vide">
-    <strong>Aucune parcelle sélectionnée</strong>
-    Désignez un champ sur la carte. Ses conditions sont lues dans la couche satellitaire, puis transmises au moteur d'appariement agronomique.
+    <strong>${u("videT")}</strong>
+    ${u("videP")}
     <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
-      <span class="jeton-couche sat">Couche 1 · satellitaire</span>
-      <span class="jeton-couche gen">Couche 2 · appariement variétal</span>
+      <span class="jeton-couche sat">${u("c1")}</span>
+      <span class="jeton-couche gen">${u("c2")}</span>
     </div></div>`;
 }
 
@@ -933,30 +1102,30 @@ function choisirParcelle(id){
   $$("#carte-selection .pin").forEach(g => g.classList.toggle("on", g.dataset.parcelle === id));
   const p = parcelleActive;
   $("#panneau-parcelle").innerHTML = `
-    <span class="jeton-couche sat">Couche satellitaire · Tolbi</span>
-    <h2 style="margin-top:10px">${p.nom}</h2>
-    <div class="eyebrow" style="margin:4px 0 14px">${p.commune} · département de ${p.dept} · ${String(p.surface).replace(".",",")} ha · <span class="mono">${p.id}</span></div>
+    <span class="jeton-couche sat">${u("cSat")}</span>
+    <h2 style="margin-top:10px">${loc(p,"nom")}</h2>
+    <div class="eyebrow" style="margin:4px 0 14px">${p.commune} · ${u("dept")} ${p.dept} · ${dec(p.surface)} ${u("ha")} · <span class="mono">${p.id}</span></div>
     <dl>
-      <div class="ligne-donnee"><dt>Zone agro-écologique</dt><dd>${p.zae}</dd></div>
-      <div class="ligne-donnee"><dt>Type de sol</dt><dd>${p.sol}</dd></div>
-      <div class="ligne-donnee"><dt>Texture</dt><dd>${p.texture}</dd></div>
-      <div class="ligne-donnee"><dt>pH · matière organique</dt><dd>${String(p.ph).replace(".",",")} · ${String(p.mo).replace(".",",")} %</dd></div>
-      <div class="ligne-donnee"><dt>Pluviométrie cumulée 2025</dt><dd>${p.pluvio} mm</dd></div>
-      <div class="ligne-donnee"><dt>Pluie efficace estimée</dt><dd>${Math.round(p.pluvio*RETENTION[p.sol])} mm</dd></div>
-      <div class="ligne-donnee"><dt>Saison culturale utile</dt><dd>${p.saison} jours</dd></div>
+      <div class="ligne-donnee"><dt>${u("zae")}</dt><dd>${tr(p.zae)}</dd></div>
+      <div class="ligne-donnee"><dt>${u("sol")}</dt><dd>${tr(p.sol)}</dd></div>
+      <div class="ligne-donnee"><dt>${u("texture")}</dt><dd>${loc(p,"texture")}</dd></div>
+      <div class="ligne-donnee"><dt>${u("phmo")}</dt><dd>${dec(p.ph)} · ${dec(p.mo)} %</dd></div>
+      <div class="ligne-donnee"><dt>${u("pluvio")}</dt><dd>${p.pluvio} mm</dd></div>
+      <div class="ligne-donnee"><dt>${u("pluieEff")}</dt><dd>${Math.round(p.pluvio*RETENTION[p.sol])} mm</dd></div>
+      <div class="ligne-donnee"><dt>${u("saison")}</dt><dd>${p.saison} ${u("jours")}</dd></div>
     </dl>
     <div style="margin:14px 0 4px;display:flex;justify-content:space-between;font-size:12.5px">
-      <span>Indice de stress hydrique</span><span class="mono">${String(p.stress).replace(".",",")}</span></div>
+      <span>${u("stress")}</span><span class="mono">${dec(p.stress)}</span></div>
     <div class="jauge chaud"><span style="width:${p.stress*100}%"></span></div>
     <div style="margin-top:16px">
-      <div class="eyebrow" style="margin-bottom:7px">Pressions dominantes relevées</div>
-      <div class="traits">${p.pressions.map(x=>`<span class="trait-chip" style="background:#F6E3DE;border-color:#E5C3BA;color:#8A3421">${x.n}${x.c?` <span class="marq">${x.c.join(" · ").toLowerCase()}</span>`:""}</span>`).join("")}</div>
+      <div class="eyebrow" style="margin-bottom:7px">${u("pressions")}</div>
+      <div class="traits">${p.pressions.map(x=>`<span class="trait-chip" style="background:#F6E3DE;border-color:#E5C3BA;color:#8A3421">${tr(x.n)}${x.c?` <span class="marq">${x.c.map(tr).join(" · ").toLowerCase()}</span>`:""}</span>`).join("")}</div>
     </div>
     <div style="margin-top:14px">
-      <div class="eyebrow" style="margin-bottom:5px">Historique cultural</div>
-      <div style="font-size:12.5px;color:var(--encre-2)">${p.historique}</div>
+      <div class="eyebrow" style="margin-bottom:5px">${u("histo")}</div>
+      <div style="font-size:12.5px;color:var(--encre-2)">${loc(p,"historique")}</div>
     </div>
-    <button class="cta" onclick="montrer(2)">Rechercher les variétés adaptées →</button>`;
+    <button class="cta" onclick="montrer(2)">${u("cta")}</button>`;
 }
 
 /* ---- écran 2 ---- */
@@ -973,8 +1142,8 @@ function anneau(score, conf, obs){
     </svg>
     <div class="centre">
       <div class="valeur">${score}</div>
-      <div class="unite">score</div>
-      <div class="conf">conf. ${conf}</div>
+      <div class="unite">${u("score")}</div>
+      <div class="conf">${u("conf")} ${tr(conf)}</div>
     </div></div>`;
 }
 
@@ -984,13 +1153,13 @@ function renderAppariement(){
   const res = ACCESSIONS.map(a => ({ a, r: calcul(p, a) })).sort((x,y) => y.r.score - x.r.score);
 
   $("#bandeau-parcelle").innerHTML = `<div class="bandeau-parcelle">
-    <span class="jeton-couche sat">Couche satellitaire</span>
-    <span class="nom">${p.nom}</span>
-    <span class="fait">sol <b>${p.sol}</b></span>
-    <span class="fait">pluviométrie <b>${p.pluvio} mm</b></span>
-    <span class="fait">saison <b>${p.saison} j</b></span>
-    <span class="fait">stress <b>${String(p.stress).replace(".",",")}</b></span>
-    <button style="margin-left:auto;font-size:12.5px;color:var(--sat);font-weight:600" onclick="montrer(1)">Changer de parcelle</button>
+    <span class="jeton-couche sat">${u("cSat")}</span>
+    <span class="nom">${loc(p,"nom")}</span>
+    <span class="fait">${u("bSol")} <b>${tr(p.sol)}</b></span>
+    <span class="fait">${u("bPluvio")} <b>${p.pluvio} mm</b></span>
+    <span class="fait">${u("bSaison")} <b>${p.saison} ${langue==="en"?"days":"j"}</b></span>
+    <span class="fait">${u("bStress")} <b>${dec(p.stress)}</b></span>
+    <button style="margin-left:auto;font-size:12.5px;color:var(--sat);font-weight:600" onclick="montrer(1)">${u("bChanger")}</button>
   </div>`;
 
   const groupes = {};
@@ -1001,48 +1170,48 @@ function renderAppariement(){
     const lot = groupes[cult];
     return `<section class="groupe">
       <header class="groupe-tete">
-        <h2>${cult}</h2>
-        <span class="groupe-info">${lot.length} accession${lot.length>1?"s":""} de la banque · rendement de référence sur cette parcelle ${nb(p.base[lot[0].a.espece])} kg/ha</span>
+        <h2>${tr(cult)}</h2>
+        <span class="groupe-info">${lot.length} ${lot.length>1?u("gAccs"):u("gAcc")} ${u("gBanque")} ${nb(p.base[lot[0].a.espece])} kg/ha</span>
       </header>
       ${lot.map(({a,r}, i) => {
         const j = justification(p, a, r);
         return `<article class="carte fiche ${i===0?"rang1":""}">
-      ${i===0 ? '<span class="rang">Recommandation</span>' : `<span class="rang" style="background:var(--sable-2);color:var(--encre-2)">Rang ${i+1}</span>`}
+      ${i===0 ? `<span class="rang">${u("reco")}</span>` : `<span class="rang" style="background:var(--sable-2);color:var(--encre-2)">${u("rang")} ${i+1}</span>`}
       ${anneau(r.score, r.conf, a.obs)}
       <div class="identite">
-        <span class="jeton-couche gen">Banque de semences · ${a.id}</span>
+        <span class="jeton-couche gen">${u("banque")} · ${a.id}</span>
         <div class="nom-var" style="margin-top:8px">${a.nom}</div>
-        <div class="espece">${a.espece} — ${a.latin} · cycle ${a.cycle} j</div>
-        <div class="eyebrow">Justification agronomique</div>
+        <div class="espece">${tr(a.espece)} — ${a.latin} · ${u("cycle")} ${a.cycle} ${langue==="en"?"days":"j"}</div>
+        <div class="eyebrow">${u("justif")}</div>
         <p class="justif">${j.texte}</p>
-        <div class="traits">${a.traits.slice(0,3).map(t=>`<span class="trait-chip">${t}</span>`).join("")}</div>
-        <p class="justif" style="color:var(--laterite)"><b>Réserve —</b> ${j.reserve}</p>
-        <div class="origine">Accession déposée par <b>${a.deposant}</b> · ${a.village}, commune de ${a.commune} · coopérative <b>${a.coop}</b></div>
+        <div class="traits">${loc(a,"traits").slice(0,3).map(t=>`<span class="trait-chip">${t}</span>`).join("")}</div>
+        <p class="justif" style="color:var(--laterite)"><b>${u("reserve")}</b> ${j.reserve}</p>
+        <div class="origine">${u("depose")} <b>${a.deposant}</b> · ${a.village}, ${u("commDe")} ${a.commune} · ${u("coop")} <b>${a.coop}</b></div>
       </div>
       <div class="colonne-droite">
         <div class="gain">
-          <div class="eyebrow">Rendement attendu</div>
+          <div class="eyebrow">${u("rdt")}</div>
           <div class="val ${r.gain < 0 ? "perte" : ""}">${r.gain > 0 ? "+" : ""}${r.gain} %</div>
-          <div class="det">${nb(r.attendu)} kg/ha contre ${nb(r.base)} kg/ha en pratique actuelle${r.gain < 0 ? " — non recommandée sur cette parcelle" : ""}</div>
+          <div class="det">${nb(r.attendu)} ${u("contre")} ${nb(r.base)} ${u("pratique")}${r.gain < 0 ? u("nonReco") : ""}</div>
         </div>
-        <div class="eyebrow" style="margin-bottom:6px">Décomposition du score</div>
+        <div class="eyebrow" style="margin-bottom:6px">${u("decomp")}</div>
         <div class="decomposition">
           ${Object.keys(POIDS).map(k => `<div class="critere">
-            <div class="haut"><span>${LIB_CRIT[k]}</span><span><span class="pds">×${String(POIDS[k]).replace("0.","0,")}</span> <b class="mono">${r.sub[k]}</b></span></div>
+            <div class="haut"><span>${crit(k)}</span><span><span class="pds">×${dec(POIDS[k])}</span> <b class="mono">${r.sub[k]}</b></span></div>
             <div class="barre"><span style="width:${r.sub[k]}%;background:${r.sub[k]<45?"var(--laterite)":(k==="hydrique"||k==="cycle"?"var(--sat)":"var(--or)")}"></span></div>
           </div>`).join("")}
         </div>
-        <button class="lien-passeport" onclick="ouvrirPasseport('${a.id}')">Passeport de la variété →</button>
+        <button class="lien-passeport" onclick="ouvrirPasseport('${a.id}')">${u("versPasseport")}</button>
       </div>
     </article>`;
       }).join("")}
     </section>`;
   }).join("");
 
-  $("#note-methode").innerHTML = `<b>Comment le score est calculé.</b> Aucun score n'est saisi à la main : chacun est recalculé à l'affichage à partir des conditions de la parcelle et des attributs de l'accession.
-    <span class="formule">score = 0,35 · bilan hydrique + 0,25 · adaptation pédologique + 0,20 · pressions du champ + 0,20 · concordance de cycle</span><br>
-    L'anneau extérieur (or) porte le score d'appariement ; l'anneau intérieur (bleu) porte le niveau de confiance, dérivé du nombre de parcelles où l'accession a été observée.
-    <span style="display:block;margin-top:7px;color:var(--encre-3)">Maquette de démonstration : les données satellitaires sont simulées et le jeu de données est un échantillon maîtrisé. Les valeurs affichées sont cohérentes entre elles et recalculées à chaque affichage.</span>`;
+  $("#note-methode").innerHTML = `${u("methode")}
+    <span class="formule">${u("formule")}</span><br>
+    ${u("anneaux")}
+    <span style="display:block;margin-top:7px;color:var(--encre-3)">${u("maquette")}</span>`;
 }
 
 /* ---- écran 3 ---- */
@@ -1054,54 +1223,54 @@ function renderPasseport(){
   $("#passeport").innerHTML = `
     <div class="pp-tete">
       <div>
-        <div class="code">${a.id} · Banque de Semences Numérique</div>
+        <div class="code">${a.id} · ${u("bsn")}</div>
         <h1 style="margin-top:6px">${a.nom}</h1>
-        <div class="lat">${a.espece} — ${a.latin}</div>
+        <div class="lat">${tr(a.espece)} — ${a.latin}</div>
       </div>
       <div style="text-align:right">
-        <div class="eyebrow" style="color:#B9C8BC">Cycle</div>
-        <div class="chiffre" style="font-size:26px;color:var(--or-clair)">${a.cycle} j</div>
+        <div class="eyebrow" style="color:#B9C8BC">${u("cycleT")}</div>
+        <div class="chiffre" style="font-size:26px;color:var(--or-clair)">${a.cycle} ${langue==="en"?"days":"j"}</div>
       </div>
     </div>
     <div class="pp-corps">
       <div class="pp-bloc">
-        <h3><span class="jeton-couche gen">Origine de l'accession</span></h3>
+        <h3><span class="jeton-couche gen">${u("ppOrigine")}</span></h3>
         <dl>
-          <div class="ligne-donnee"><dt>Village d'origine</dt><dd>${a.village}</dd></div>
-          <div class="ligne-donnee"><dt>Commune</dt><dd>${a.commune}</dd></div>
-          <div class="ligne-donnee"><dt>Déposant</dt><dd>${a.deposant}</dd></div>
-          <div class="ligne-donnee"><dt>Coopérative</dt><dd>${a.coop}</dd></div>
-          <div class="ligne-donnee"><dt>Date de dépôt</dt><dd>${a.depot}</dd></div>
-          <div class="ligne-donnee"><dt>Parcelles suivies</dt><dd>${a.obs}</dd></div>
+          <div class="ligne-donnee"><dt>${u("village")}</dt><dd>${a.village}</dd></div>
+          <div class="ligne-donnee"><dt>${u("commune")}</dt><dd>${a.commune}</dd></div>
+          <div class="ligne-donnee"><dt>${u("deposant")}</dt><dd>${a.deposant}</dd></div>
+          <div class="ligne-donnee"><dt>${u("coopL")}</dt><dd>${a.coop}</dd></div>
+          <div class="ligne-donnee"><dt>${u("dateDepot")}</dt><dd>${loc(a,"depot")}</dd></div>
+          <div class="ligne-donnee"><dt>${u("suivies")}</dt><dd>${a.obs}</dd></div>
         </dl>
       </div>
       <div class="pp-bloc">
-        <h3><span class="jeton-couche gen">Traits observés au champ</span></h3>
-        <ul class="liste-traits">${a.traits.map(t => `<li>${t}</li>`).join("")}</ul>
+        <h3><span class="jeton-couche gen">${u("ppTraits")}</span></h3>
+        <ul class="liste-traits">${loc(a,"traits").map(t => `<li>${t}</li>`).join("")}</ul>
         <div class="a-venir">
-          <b>Phase 2 —</b> caractérisation génomique de ces traits par séquençage des accessions collectées.
-          <button class="lien-passeport" style="margin-top:8px;font-size:12px" onclick="montrer(8)">Voir la feuille de route →</button>
+          ${u("phase2")}
+          <button class="lien-passeport" style="margin-top:8px;font-size:12px" onclick="montrer(8)">${u("versRoute")}</button>
         </div>
       </div>
       <div class="pp-bloc pp-large">
-        <h3><span class="jeton-couche sat">Performance observée au champ</span></h3>
+        <h3><span class="jeton-couche sat">${u("ppPerf")}</span></h3>
         <table class="tableau-perf"><thead><tr>
-          <th>Zone agro-écologique</th><th>Rendement moyen</th><th>Parcelles observées</th><th>Écart au témoin local</th>
+          <th>${u("thZone")}</th><th>${u("thRdt")}</th><th>${u("thObs")}</th><th>${u("thEcart")}</th>
         </tr></thead><tbody>
-          ${a.perf.map(([z,r,n]) => `<tr><td>${z}</td><td class="num">${nb(r)} kg/ha</td><td class="num">${n}</td>
+          ${a.perf.map(([z,r,n]) => `<tr><td>${tr(z)}</td><td class="num">${nb(r)} kg/ha</td><td class="num">${n}</td>
             <td class="num" style="color:${r>=900?"var(--vert)":"var(--laterite)"}">${r>=900?"+":""}${Math.round((r-900)/9)} %</td></tr>`).join("")}
         </tbody></table>
-        <p style="font-size:12px;color:var(--encre-3);margin:10px 0 0">Statut de conservation : ${a.conserv}.</p>
-        ${MENTION_DEMO}
+        <p style="font-size:12px;color:var(--encre-3);margin:10px 0 0">${u("conservL")} : ${loc(a,"conserv")}.</p>
+        ${mention()}
       </div>
     </div>
     <div class="pacte">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5E05" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      <p><b>Pacte de réciprocité.</b> Cette semence demeure la propriété de ${a.deposant} et de la communauté de ${a.village}. Son inscription dans la base ouvre un droit de consultation, jamais un droit d'appropriation : aucun brevet ne peut être déposé sur cette accession, tout usage par un tiers est tracé et notifié à la coopérative ${a.coop}, et le déposant conserve le droit de retirer l'accession de la base.</p>
+      <p><b>${u("pacteT")}</b> ${u("pacte")(a)}</p>
     </div>
     <div style="padding:14px 24px;border-top:1px solid var(--trait);display:flex;gap:14px;flex-wrap:wrap;align-items:center">
-      <button class="lien-passeport" onclick="montrer(2)">← Retour aux recommandations</button>
-      <span style="font-size:11.5px;color:var(--encre-3)">Base hébergée à l'Université de Touba</span>
+      <button class="lien-passeport" onclick="montrer(2)">${u("retour")}</button>
+      <span style="font-size:11.5px;color:var(--encre-3)">${u("heberge")}</span>
     </div>`;
 }
 
@@ -1114,14 +1283,14 @@ function renderRegistre(){
   $("#corps-registre").innerHTML = lignes.length ? lignes.map(a => `
     <tr onclick="ouvrirPasseport('${a.id}')">
       <td class="code">${a.id}</td><td style="font-weight:600">${a.nom}</td>
-      <td>${a.espece}</td><td>${a.commune}</td><td class="mono">${a.cycle} j</td>
-      <td style="font-size:12px;color:var(--encre-2)">${a.traits.join(" · ")}</td>
+      <td>${tr(a.espece)}</td><td>${a.commune}</td><td class="mono">${a.cycle} ${langue==="en"?"d":"j"}</td>
+      <td style="font-size:12px;color:var(--encre-2)">${loc(a,"traits").join(" · ")}</td>
     </tr>`).join("")
-    : `<tr><td colspan="6" style="padding:24px;text-align:center;color:var(--encre-3)">Aucune accession ne correspond à ces filtres. Élargissez la sélection.</td></tr>`;
+    : `<tr><td colspan="6" style="padding:24px;text-align:center;color:var(--encre-3)">${u("vide")}</td></tr>`;
 }
 function remplirFiltres(){
   const uniq = (arr) => [...new Set(arr)].sort();
-  const opts = (sel, vals) => vals.forEach(v => sel.insertAdjacentHTML("beforeend", `<option>${v}</option>`));
+  const opts = (sel, vals) => vals.forEach(v => sel.insertAdjacentHTML("beforeend", `<option value="${v}">${v}</option>`));
   opts($("#f-espece"), uniq(ACCESSIONS.map(a=>a.espece)));
   opts($("#f-commune"), uniq(ACCESSIONS.map(a=>a.commune)));
   opts($("#f-trait"), uniq(ACCESSIONS.flatMap(a=>a.traits)));
@@ -1155,7 +1324,24 @@ const I18N = {
     col_today:"Available today", col_phase2:"Phase 2 — what funding unlocks",
     st_coop:"Partner cooperatives", st_agri:"Farmers in the network", st_com:"Communes covered", st_acc:"Characterised accessions",
     note_rail:"Database hosted at the University of Touba. Satellite layer provided by Tolbi.",
-    btn_depot:"Save the deposit and generate the reciprocity pact" },
+    btn_depot:"Save the deposit and generate the reciprocity pact", grp_traj:"Trajectory",
+    f_esp:"All species", f_com:"All communes", f_tr:"All observed traits",
+    l_nom:"Local name of the seed", l_esp:"Species", l_vil:"Home village", l_com:"Commune",
+    l_dep:"Depositor", l_coop:"Cooperative",
+    l_esplist:"<option>Groundnut — Arachis hypogaea</option><option>Souna millet — Pennisetum glaucum</option><option>Cowpea — Vigna unguiculata</option>",
+    l_obs:"Depositor's observations (management, soil, behaviour in a dry year)",
+    l_txt:"Sown in early July on dior soil. Holds up in a short season, pods well filled even without late rain.",
+    l_photo:"Photo of the seed and the plot — taken on the phone, saved offline, then synchronised",
+    a1b:"Open to all", a1t:"Public consultation", a1s:"Farmers, cooperatives, teachers, journalists.",
+    a1l:"<li>Accession registry and passports</li><li>Agronomic traits observed</li><li>Network mapping</li><li>No account, no fee</li>",
+    a2b:"Under agreement", a2t:"Research and breeding", a2s:"ISRA, universities, variety breeding programmes.",
+    a2l:"<li>Raw genomic data <b style=\'color:var(--or)\'>— phase 2</b></li><li>Field performance datasets</li><li>Export and machine interface</li><li>Agreement signed with the University of Touba</li>",
+    a3b:"Depositor only", a3t:"Ownership and reciprocity", a3s:"The depositor and their home community.",
+    a3l:"<li>No patent may be filed on an accession in the database</li><li>Traceability of any third-party use</li><li>Value returned to the home cooperative</li><li>Right to withdraw the accession</li>",
+    r_b1:"In service", r_b2:"Phase 2",
+    r_l1:"<li>The collection network and partner cooperatives</li><li>The deposit protocol and the reciprocity pact</li><li>The accession registry and passports</li><li>The agronomic matching engine</li><li>The satellite layer</li><li>Hosting the 2026 Agricultural Forum at the University of Touba</li>",
+    r_l2:"<li>Sequencing of the collected accessions</li><li>Genomic characterisation of the traits</li><li>Enrichment of the engine with genomic data</li>",
+    r_note:"The technical base being targeted: Oxford Nanopore sequencing, bio-informatics pipelines, and an open-access database hosted at the University of Touba." },
   wo:{ tagline:"Xam-xamu jiwu ak mbey", grp_parcours:"Yoonu ndimbal", grp_banque:"Bànku jiwu yi",
     nav1:"Tànn tool bi", nav2:"Jiwu yi mel ak tool bi", nav3:"Kayitu jiwu bi", nav4:"Téereb jiwu yi",
     nav5:"Karta Baol bi", nav6:"Yóbbu ab jiwu", nav7:"Ubbeeku ci ñépp", nav8:"Yoon wi ñuy jëm",
@@ -1163,18 +1349,48 @@ const I18N = {
     t5:"Mbootaay yi ci Baol bi", t7:"Ubbeeku, waaye ak sart" }
 };
 let FR = {};
+const TRAITS_EN = {};
+ACCESSIONS.forEach(a => a.traits.forEach((t,i) => { TRAITS_EN[t] = a.en.traits[i]; }));
+
 function capterFR(){ $$("[data-i18n]").forEach(e => FR[e.dataset.i18n] = e.innerHTML); }
+
+function etiquettesFiltres(){
+  $$("#f-espece option, #f-trait option").forEach(o => {
+    if (!o.value) return;
+    o.textContent = langue === "en" ? (TERMES[o.value] || TRAITS_EN[o.value] || o.value) : o.value;
+  });
+}
+
+const AVIS_WO = `<div class="avis-langue">
+  <b>Tekki wolof bi:</b> yoon wi ak bopp yi rekk. Leeral yu mbay yi, ci farañse lañu ba tey.
+  <span>Traduction wolof : navigation et intitulés. Les analyses agronomiques restent en français.</span></div>`;
+
 function traduire(l){
   langue = l;
   const d = I18N[l] || {};
   $$("[data-i18n]").forEach(e => { e.innerHTML = d[e.dataset.i18n] || FR[e.dataset.i18n]; });
   $$(".langues button").forEach(b => b.classList.toggle("on", b.dataset.lang === l));
   document.documentElement.lang = l;
+
+  const avis = $("#avis-langue");
+  avis.innerHTML = (l === "wo") ? AVIS_WO : "";
+  avis.hidden = (l !== "wo");
+
+  $("#sync-txt").textContent = horsLigne ? u("syncOff") : u("syncOn");
+  etiquettesFiltres();
+  renderCarte();
+  if (parcelleActive) { const id = parcelleActive.id; choisirParcelle(id); } else panneauVide();
+  $$("[data-mention]").forEach(e => e.innerHTML = mention());
+  renderRegistre();
+  const ecran = +($(".nav-item.on").dataset.ecran);
+  if (ecran === 2) renderAppariement();
+  if (ecran === 3) renderPasseport();
 }
 
 /* ---- init ---- */
 capterFR();
-$$("[data-mention]").forEach(e => e.innerHTML = MENTION_DEMO);
+$$("[data-mention]").forEach(e => e.innerHTML = mention());
+etiquettesFiltres();
 renderCarte();
 panneauVide();
 remplirFiltres();
@@ -1183,11 +1399,10 @@ renderRegistre();
 $$(".nav-item").forEach(b => b.addEventListener("click", () => montrer(b.dataset.ecran)));
 $$(".langues button").forEach(b => b.addEventListener("click", () => traduire(b.dataset.lang)));
 
-let horsLigne = false;
 $("#sync").addEventListener("click", () => {
   horsLigne = !horsLigne;
   $("#sync").classList.toggle("hors", horsLigne);
-  $("#sync-txt").textContent = horsLigne ? "Hors ligne · 3 relevés en attente" : "En ligne · synchronisé";
+  $("#sync-txt").textContent = horsLigne ? u("syncOff") : u("syncOn");
 });
 
 document.addEventListener("keydown", e => {
